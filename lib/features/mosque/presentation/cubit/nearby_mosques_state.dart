@@ -12,6 +12,14 @@ final class NearbyMosquesLoading extends NearbyMosquesState {
   const NearbyMosquesLoading();
 }
 
+final class NearbyMosquesPermissionNeeded extends NearbyMosquesState {
+  const NearbyMosquesPermissionNeeded();
+}
+
+final class NearbyMosquesLocationDisabled extends NearbyMosquesState {
+  const NearbyMosquesLocationDisabled();
+}
+
 final class NearbyMosquesLoaded extends NearbyMosquesState {
   const NearbyMosquesLoaded(this.mosques);
   final List<NearbyMosque> mosques;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/theme/app_colors.dart';
@@ -8,10 +9,10 @@ import '../../domain/entities/nearby_mosque.dart';
 import '../cubit/nearby_mosques_cubit.dart';
 import '../cubit/nearby_mosques_state.dart';
 
-/// Tab view that shows nearby mosques fetched from OpenStreetMap (Overpass API).
+/// Tab view that shows nearby mosques fetched from OpenStreetMap.
 ///
-/// Receives [lat] and [lon] from the parent (PrayerPage / SettingsCubit).
-/// Owns its own [NearbyMosquesCubit] instance provided via [BlocProvider].
+/// Handles location permissions, GPS disabled state, offline states,
+/// and directions launch with clear feedback and retry mechanisms.
 class NearbyMosquesPage extends StatefulWidget {
   const NearbyMosquesPage({
     super.key,
@@ -40,28 +41,38 @@ class _NearbyMosquesPageState extends State<NearbyMosquesPage>
   }
 
   void _load() {
-    if (widget.lat == 0 && widget.lon == 0) return;
-    _cubit.fetchMosques(widget.lat, widget.lon);
+    _cubit.fetchMosques(
+      explicitLat: widget.lat > 0 ? widget.lat : null,
+      explicitLon: widget.lon > 0 ? widget.lon : null,
+    );
   }
 
   void _refresh() {
-    _cubit.refresh(widget.lat, widget.lon);
+    _cubit.refresh(
+      explicitLat: widget.lat > 0 ? widget.lat : null,
+      explicitLon: widget.lon > 0 ? widget.lon : null,
+    );
   }
 
   Future<void> _openDirections(NearbyMosque mosque, String lang) async {
     final name = Uri.encodeComponent(mosque.localizedName(lang));
 
-    // Try Android geo URI first; fall back to Apple Maps
-    final geoUri =
-        Uri.parse('geo:${mosque.lat},${mosque.lon}?q=${mosque.lat},${mosque.lon}($name)');
+    final geoUri = Uri.parse(
+      'geo:${mosque.lat},${mosque.lon}?q=${mosque.lat},${mosque.lon}($name)',
+    );
     final appleUri = Uri.parse(
       'https://maps.apple.com/?ll=${mosque.lat},${mosque.lon}&q=$name',
+    );
+    final webMapsUri = Uri.parse(
+      'https://www.google.com/maps/search/?api=1&query=${mosque.lat},${mosque.lon}',
     );
 
     if (await canLaunchUrl(geoUri)) {
       await launchUrl(geoUri);
     } else if (await canLaunchUrl(appleUri)) {
       await launchUrl(appleUri, mode: LaunchMode.externalApplication);
+    } else if (await canLaunchUrl(webMapsUri)) {
+      await launchUrl(webMapsUri, mode: LaunchMode.externalApplication);
     }
   }
 
@@ -127,6 +138,32 @@ class _NearbyMosquesPageState extends State<NearbyMosquesPage>
                           Text(l10n.nearbyMosquesLoading),
                         ],
                       ),
+                    ),
+                  ),
+                NearbyMosquesPermissionNeeded() => SliverFillRemaining(
+                    child: _CenteredAction(
+                      icon: Icons.location_off_rounded,
+                      label: l10n.nearbyMosquesGrantPermission,
+                      subtitle: l10n.nearbyMosquesPermissionRequired,
+                      onTap: () async {
+                        final perm = await Geolocator.requestPermission();
+                        if (perm == LocationPermission.deniedForever) {
+                          await Geolocator.openAppSettings();
+                        } else if (perm == LocationPermission.whileInUse ||
+                            perm == LocationPermission.always) {
+                          _load();
+                        }
+                      },
+                    ),
+                  ),
+                NearbyMosquesLocationDisabled() => SliverFillRemaining(
+                    child: _CenteredAction(
+                      icon: Icons.location_disabled_rounded,
+                      label: l10n.nearbyMosquesOpenLocationSettings,
+                      subtitle: l10n.nearbyMosquesLocationDisabled,
+                      onTap: () async {
+                        await Geolocator.openLocationSettings();
+                      },
                     ),
                   ),
                 NearbyMosquesError(:final message) => SliverFillRemaining(
@@ -205,7 +242,7 @@ class _CenteredAction extends StatelessWidget {
             ],
             FilledButton.icon(
               onPressed: onTap,
-              icon: const Icon(Icons.search_rounded),
+              icon: const Icon(Icons.arrow_forward_rounded),
               label: Text(label),
             ),
           ],

@@ -331,5 +331,9 @@
   "nearbyMosquesDirections": "الاتجاهات",
   "nearbyMosquesNoResults": "لم يُعثر على مساجد في نطاق 5 كيلومتر. جرّب السحب للأسفل للتحديث.",
   "nearbyMosquesErrorRetry": "إعادة المحاولة",
-  "nearbyMosquesLoading": "جارٍ البحث عن المساجد القريبة..."
+  "nearbyMosquesLoading": "جارٍ البحث عن المساجد القريبة...",
+  "nearbyMosquesPermissionRequired": "يتطلب البحث عن أقرب المساجد إذن الوصول إلى موقعك الحالي.",
+  "nearbyMosquesGrantPermission": "منح إذن الموقع",
+  "nearbyMosquesLocationDisabled": "خدمة الموقع (GPS) مغلقة على جهازك. يُرجى تفعيلها للبحث عن المساجد القريبة.",
+  "nearbyMosquesOpenLocationSettings": "فتح إعدادات الموقع"
 }

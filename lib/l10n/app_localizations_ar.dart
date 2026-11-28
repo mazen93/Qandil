@@ -1157,4 +1157,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nearbyMosquesLoading => 'جارٍ البحث عن المساجد القريبة...';
+
+  @override
+  String get nearbyMosquesPermissionRequired =>
+      'يتطلب البحث عن أقرب المساجد إذن الوصول إلى موقعك الحالي.';
+
+  @override
+  String get nearbyMosquesGrantPermission => 'منح إذن الموقع';
+
+  @override
+  String get nearbyMosquesLocationDisabled =>
+      'خدمة الموقع (GPS) مغلقة على جهازك. يُرجى تفعيلها للبحث عن المساجد القريبة.';
+
+  @override
+  String get nearbyMosquesOpenLocationSettings => 'فتح إعدادات الموقع';
 }

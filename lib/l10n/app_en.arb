@@ -1468,5 +1468,21 @@
   "nearbyMosquesLoading": "Searching for nearby mosques...",
   "@nearbyMosquesLoading": {
     "description": "Loading message shown during mosque search"
+  },
+  "nearbyMosquesPermissionRequired": "Searching for nearby mosques requires location access.",
+  "@nearbyMosquesPermissionRequired": {
+    "description": "Message shown when location permission is needed"
+  },
+  "nearbyMosquesGrantPermission": "Grant Location Permission",
+  "@nearbyMosquesGrantPermission": {
+    "description": "Button to grant location permission"
+  },
+  "nearbyMosquesLocationDisabled": "Location services (GPS) are turned off. Please enable them to find nearby mosques.",
+  "@nearbyMosquesLocationDisabled": {
+    "description": "Message shown when GPS is disabled"
+  },
+  "nearbyMosquesOpenLocationSettings": "Open Location Settings",
+  "@nearbyMosquesOpenLocationSettings": {
+    "description": "Button to open location settings"
   }
 }

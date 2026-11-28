@@ -2091,6 +2091,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Searching for nearby mosques...'**
   String get nearbyMosquesLoading;
+
+  /// Message shown when location permission is needed
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for nearby mosques requires location access.'**
+  String get nearbyMosquesPermissionRequired;
+
+  /// Button to grant location permission
+  ///
+  /// In en, this message translates to:
+  /// **'Grant Location Permission'**
+  String get nearbyMosquesGrantPermission;
+
+  /// Message shown when GPS is disabled
+  ///
+  /// In en, this message translates to:
+  /// **'Location services (GPS) are turned off. Please enable them to find nearby mosques.'**
+  String get nearbyMosquesLocationDisabled;
+
+  /// Button to open location settings
+  ///
+  /// In en, this message translates to:
+  /// **'Open Location Settings'**
+  String get nearbyMosquesOpenLocationSettings;
 }
 
 class _AppLocalizationsDelegate

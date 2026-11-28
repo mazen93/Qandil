@@ -1147,4 +1147,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nearbyMosquesLoading => 'Searching for nearby mosques...';
+
+  @override
+  String get nearbyMosquesPermissionRequired =>
+      'Searching for nearby mosques requires location access.';
+
+  @override
+  String get nearbyMosquesGrantPermission => 'Grant Location Permission';
+
+  @override
+  String get nearbyMosquesLocationDisabled =>
+      'Location services (GPS) are turned off. Please enable them to find nearby mosques.';
+
+  @override
+  String get nearbyMosquesOpenLocationSettings => 'Open Location Settings';
 }
