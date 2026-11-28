@@ -1121,4 +1121,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToHome => 'Back to Home';
+
+  @override
+  String get nearbyMosquesTab => 'Mosques';
+
+  @override
+  String get nearbyMosquesTitle => 'Nearby Mosques';
+
+  @override
+  String get nearbyMosquesPrivacyNotice =>
+      'This search temporarily sends your coordinates to OpenStreetMap to find nearby mosques. No data is stored on any server.';
+
+  @override
+  String get nearbyMosquesSearch => 'Search for Nearby Mosques';
+
+  @override
+  String get nearbyMosquesDirections => 'Directions';
+
+  @override
+  String get nearbyMosquesNoResults =>
+      'No mosques found within 5 km. Pull down to refresh.';
+
+  @override
+  String get nearbyMosquesErrorRetry => 'Retry';
+
+  @override
+  String get nearbyMosquesLoading => 'Searching for nearby mosques...';
 }

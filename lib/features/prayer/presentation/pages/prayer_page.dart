@@ -7,6 +7,8 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../calendar/domain/services/hijri_calendar_service.dart';
 import '../../../calendar/presentation/widgets/hijri_calendar_view.dart';
+import '../../../mosque/presentation/cubit/nearby_mosques_cubit.dart';
+import '../../../mosque/presentation/pages/nearby_mosques_page.dart';
 import '../../../qibla/presentation/widgets/qibla_compass_view.dart';
 import '../../../settings/domain/entities/app_settings.dart';
 import '../../../settings/presentation/cubit/settings_cubit.dart';
@@ -16,7 +18,7 @@ import '../../domain/entities/prayer_entities.dart';
 import '../cubit/prayer_cubit.dart';
 import '../cubit/prayer_state.dart';
 
-/// Phase 5 Prayer Times, Qibla Compass, and Hijri Calendar screen:
+/// Phase 5 Prayer Times, Qibla Compass, Hijri Calendar and Nearby Mosques screen:
 /// 1. Prayer Times tab: Next prayer hero countdown, location selector (GPS + manual city search),
 ///    calculation options (Egyptian General Authority default, Asr school, High-latitude rule,
 ///    per-prayer minute adjustments), Today (5 times + Sunrise), Tomorrow, and 30-Day List.
@@ -24,6 +26,7 @@ import '../cubit/prayer_state.dart';
 ///    low-accuracy warning, and static bearing fallback.
 /// 3. Hijri Calendar tab: Umm al-Qura calendar (`hijri_core`) with `-2..+2` day moon-sighting
 ///    adjustment and Islamic Occasions.
+/// 4. Mosques tab: Nearest mosques from OpenStreetMap Overpass API (free, no key).
 class PrayerPage extends StatefulWidget {
   const PrayerPage({super.key});
 
@@ -33,6 +36,7 @@ class PrayerPage extends StatefulWidget {
 
 class _PrayerPageState extends State<PrayerPage> {
   late final PrayerCubit _prayerCubit;
+  late final NearbyMosquesCubit _mosqueCubit;
   int _selectedScheduleRangeIndex =
       0; // 0 = Today, 1 = Tomorrow, 2 = 30-Day List
 
@@ -40,6 +44,7 @@ class _PrayerPageState extends State<PrayerPage> {
   void initState() {
     super.initState();
     _prayerCubit = getIt<PrayerCubit>();
+    _mosqueCubit = getIt<NearbyMosquesCubit>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final settings = context.read<SettingsCubit>().state.settings;
@@ -53,6 +58,7 @@ class _PrayerPageState extends State<PrayerPage> {
   @override
   void dispose() {
     _prayerCubit.close();
+    _mosqueCubit.close();
     super.dispose();
   }
 
@@ -169,55 +175,68 @@ class _PrayerPageState extends State<PrayerPage> {
         },
         child: BlocBuilder<PrayerCubit, PrayerState>(
           builder: (context, state) {
-            return DefaultTabController(
-              length: 3,
-              child: Scaffold(
-                appBar: AppBar(
-                  title: Text(l10n.prayerShellTitle),
-                  actions: [
-                    IconButton(
-                      tooltip: l10n.prayerManualCitySearchTitle,
-                      icon: const Icon(Icons.edit_location_alt_outlined),
-                      onPressed: () => _openManualCitySearchSheet(context),
-                    ),
-                    IconButton(
-                      tooltip: l10n.prayerCalculationSettingsTitle,
-                      icon: const Icon(Icons.tune_rounded),
-                      onPressed: () =>
-                          _openPrayerCalculationOptionsSheet(context),
-                    ),
-                  ],
-                  bottom: TabBar(
-                    tabs: [
-                      Tab(
-                        icon: const Icon(Icons.access_time_rounded),
-                        text: l10n.prayerTabTimes,
+            return BlocProvider<NearbyMosquesCubit>.value(
+              value: _mosqueCubit,
+              child: DefaultTabController(
+                length: 4,
+                child: Scaffold(
+                  appBar: AppBar(
+                    title: Text(l10n.prayerShellTitle),
+                    actions: [
+                      IconButton(
+                        tooltip: l10n.prayerManualCitySearchTitle,
+                        icon: const Icon(Icons.edit_location_alt_outlined),
+                        onPressed: () => _openManualCitySearchSheet(context),
                       ),
-                      Tab(
-                        icon: const Icon(Icons.explore_outlined),
-                        text: l10n.prayerTabQibla,
+                      IconButton(
+                        tooltip: l10n.prayerCalculationSettingsTitle,
+                        icon: const Icon(Icons.tune_rounded),
+                        onPressed: () =>
+                            _openPrayerCalculationOptionsSheet(context),
                       ),
-                      Tab(
-                        icon: const Icon(Icons.calendar_month_outlined),
-                        text: l10n.prayerTabHijri,
+                    ],
+                    bottom: TabBar(
+                      tabs: [
+                        Tab(
+                          icon: const Icon(Icons.access_time_rounded),
+                          text: l10n.prayerTabTimes,
+                        ),
+                        Tab(
+                          icon: const Icon(Icons.explore_outlined),
+                          text: l10n.prayerTabQibla,
+                        ),
+                        Tab(
+                          icon: const Icon(Icons.calendar_month_outlined),
+                          text: l10n.prayerTabHijri,
+                        ),
+                        Tab(
+                          icon: const Icon(Icons.mosque_outlined),
+                          text: l10n.nearbyMosquesTab,
+                        ),
+                      ],
+                    ),
+                  ),
+                  body: TabBarView(
+                    children: [
+                      // 1. Prayer Times Tab
+                      _buildPrayerTimesTab(context, l10n, lang, state),
+
+                      // 2. Qibla Compass Tab
+                      QiblaCompassView(
+                        qiblaBearingDegrees: state.qiblaBearingDegrees,
+                        cityName: state.cityName(lang),
+                      ),
+
+                      // 3. Hijri Calendar Tab
+                      const HijriCalendarView(),
+
+                      // 4. Nearest Mosques Tab
+                      NearbyMosquesPage(
+                        lat: state.latitude,
+                        lon: state.longitude,
                       ),
                     ],
                   ),
-                ),
-                body: TabBarView(
-                  children: [
-                    // 1. Prayer Times Tab
-                    _buildPrayerTimesTab(context, l10n, lang, state),
-
-                    // 2. Qibla Compass Tab
-                    QiblaCompassView(
-                      qiblaBearingDegrees: state.qiblaBearingDegrees,
-                      cityName: state.cityName(lang),
-                    ),
-
-                    // 3. Hijri Calendar Tab
-                    const HijriCalendarView(),
-                  ],
                 ),
               ),
             );

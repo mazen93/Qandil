@@ -1,6 +1,9 @@
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 
+import '../../features/mosque/data/repositories/mosque_repository.dart';
+import '../../features/mosque/presentation/cubit/nearby_mosques_cubit.dart';
+
 import '../../core/config/app_config.dart';
 import '../../core/database/app_database.dart';
 import '../../core/network/quran_api_client.dart';
@@ -324,6 +327,19 @@ Future<void> registerDependencies({
         localQuranRepository: getIt<QuranLocalRepositoryImpl>(),
         widgetSyncService: getIt<HomeWidgetSyncService>(),
       ),
+    );
+  }
+
+  // Nearby Mosques Feature (OpenStreetMap Overpass API)
+  if (!getIt.isRegistered<MosqueRepository>()) {
+    getIt.registerLazySingleton<MosqueRepository>(
+      () => MosqueRepository(httpClient: getIt<http.Client>()),
+    );
+  }
+
+  if (!getIt.isRegistered<NearbyMosquesCubit>()) {
+    getIt.registerFactory<NearbyMosquesCubit>(
+      () => NearbyMosquesCubit(repository: getIt<MosqueRepository>()),
     );
   }
 

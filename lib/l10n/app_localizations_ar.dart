@@ -1131,4 +1131,30 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backToHome => 'العودة إلى الرئيسية';
+
+  @override
+  String get nearbyMosquesTab => 'المساجد';
+
+  @override
+  String get nearbyMosquesTitle => 'أقرب المساجد';
+
+  @override
+  String get nearbyMosquesPrivacyNotice =>
+      'يتطلب هذا البحث إرسال إحداثيات موقعك مؤقتاً إلى OpenStreetMap للبحث عن المساجد القريبة. لا تُخزَّن هذه الإحداثيات على أي خادم.';
+
+  @override
+  String get nearbyMosquesSearch => 'بحث عن المساجد القريبة';
+
+  @override
+  String get nearbyMosquesDirections => 'الاتجاهات';
+
+  @override
+  String get nearbyMosquesNoResults =>
+      'لم يُعثر على مساجد في نطاق 5 كيلومتر. جرّب السحب للأسفل للتحديث.';
+
+  @override
+  String get nearbyMosquesErrorRetry => 'إعادة المحاولة';
+
+  @override
+  String get nearbyMosquesLoading => 'جارٍ البحث عن المساجد القريبة...';
 }

@@ -1436,5 +1436,37 @@
   "backToHome": "Back to Home",
   "@backToHome": {
     "description": "Button to navigate back to home screen"
+  },
+  "nearbyMosquesTab": "Mosques",
+  "@nearbyMosquesTab": {
+    "description": "Tab label for nearby mosques in the Prayer screen"
+  },
+  "nearbyMosquesTitle": "Nearby Mosques",
+  "@nearbyMosquesTitle": {
+    "description": "Title for the nearby mosques page"
+  },
+  "nearbyMosquesPrivacyNotice": "This search temporarily sends your coordinates to OpenStreetMap to find nearby mosques. No data is stored on any server.",
+  "@nearbyMosquesPrivacyNotice": {
+    "description": "Privacy notice shown at the top of the nearby mosques tab"
+  },
+  "nearbyMosquesSearch": "Search for Nearby Mosques",
+  "@nearbyMosquesSearch": {
+    "description": "Button to trigger mosque search"
+  },
+  "nearbyMosquesDirections": "Directions",
+  "@nearbyMosquesDirections": {
+    "description": "Button label to open directions to a mosque"
+  },
+  "nearbyMosquesNoResults": "No mosques found within 5 km. Pull down to refresh.",
+  "@nearbyMosquesNoResults": {
+    "description": "Message shown when no mosques are found"
+  },
+  "nearbyMosquesErrorRetry": "Retry",
+  "@nearbyMosquesErrorRetry": {
+    "description": "Retry button for mosque search errors"
+  },
+  "nearbyMosquesLoading": "Searching for nearby mosques...",
+  "@nearbyMosquesLoading": {
+    "description": "Loading message shown during mosque search"
   }
 }

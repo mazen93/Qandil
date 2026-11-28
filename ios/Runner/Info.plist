@@ -33,6 +33,12 @@
 		</array>
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>Qandil uses your location while the app is open to calculate accurate on-device prayer times and Qibla direction for your city.</string>
+		<key>LSApplicationQueriesSchemes</key>
+		<array>
+			<string>geo</string>
+			<string>maps</string>
+			<string>comgooglemaps</string>
+		</array>
 		<key>UIApplicationSceneManifest</key>
 		<dict>
 			<key>UIApplicationSupportsMultipleScenes</key>

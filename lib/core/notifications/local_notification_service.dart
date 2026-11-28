@@ -85,6 +85,9 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
     }
   }
 
+  static const String _prayerAdhanChannelId = 'qandil_prayer_adhan_v2';
+  static const String _prayerSilentChannelId = 'qandil_prayer_silent';
+
   Future<void> _createAndroidChannels() async {
     final androidImplementation = _plugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
@@ -94,19 +97,22 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
       final isPrayer = channel == QandilNotificationChannel.prayer;
       await androidImplementation.createNotificationChannel(
         AndroidNotificationChannel(
-          isPrayer ? 'qandil_prayer_adhan' : channel.id,
+          isPrayer ? _prayerAdhanChannelId : channel.id,
           channel.defaultName,
           importance: Importance.max,
           playSound: true,
           sound: isPrayer
               ? const RawResourceAndroidNotificationSound('adhan')
               : null,
+          audioAttributesUsage: isPrayer
+              ? AudioAttributesUsage.alarm
+              : AudioAttributesUsage.notification,
         ),
       );
       if (isPrayer) {
         await androidImplementation.createNotificationChannel(
           const AndroidNotificationChannel(
-            'qandil_prayer_silent',
+            _prayerSilentChannelId,
             'Prayer Alerts (Silent)',
             importance: Importance.high,
             playSound: false,
@@ -196,7 +202,7 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
   NotificationDetails _buildDetails(PlannedNotificationItem item) {
     final isPrayerChannel = item.channel == QandilNotificationChannel.prayer;
     final androidChannelId = isPrayerChannel
-        ? (item.playSound ? 'qandil_prayer_adhan' : 'qandil_prayer_silent')
+        ? (item.playSound ? _prayerAdhanChannelId : _prayerSilentChannelId)
         : item.channel.id;
     final androidDetails = AndroidNotificationDetails(
       androidChannelId,
@@ -235,6 +241,12 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
     try {
       await initialize();
       final scheduledTz = tz.TZDateTime.from(item.scheduledAt, tz.local);
+      final canExact = await canScheduleExactAlarms();
+      final scheduleMode = canExact
+          ? (item.channel == QandilNotificationChannel.prayer
+              ? AndroidScheduleMode.alarmClock
+              : AndroidScheduleMode.exactAllowWhileIdle)
+          : AndroidScheduleMode.inexactAllowWhileIdle;
 
       await _plugin.zonedSchedule(
         id: item.id,
@@ -242,7 +254,7 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
         body: item.body,
         scheduledDate: scheduledTz,
         notificationDetails: _buildDetails(item),
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        androidScheduleMode: scheduleMode,
         payload: item.payload,
       );
     } catch (_) {

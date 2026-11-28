@@ -16,9 +16,11 @@
 
 # 3. Local Notifications (flutter_local_notifications / Gson serialization)
 -keep class com.dexterous.flutterlocalnotifications.** { *; }
--keepattributes Signature
--keepattributes *Annotation*
+-keep class com.dexterous.flutterlocalnotifications.models.** { *; }
+-keepattributes Signature,InnerClasses,EnclosingMethod,*Annotation*
 -keep class com.google.gson.** { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+-keep class * extends com.google.gson.TypeAdapter
 
 # 4. Qandil Native Home-Screen App Widgets
 -keep class com.mmazin.qandil.widgets.** { *; }

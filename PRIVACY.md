@@ -35,8 +35,10 @@ The App is designed so that all spiritual practices—reading the Holy Quran, li
 - **Why We Need It:** Location coordinates are used **strictly on-device** to:
   1. Calculate accurate astronomical Islamic prayer times (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) based on your selected calculation convention (e.g., Egyptian General Authority of Survey, Umm al-Qura, Muslim World League, ISNA, or Karachi).
   2. Compute the exact trigonometric direction (bearing) towards the Holy Kaaba in Makkah for the Qibla compass.
+  3. *(Optional)* When you explicitly tap **"Search for Nearby Mosques"** in the Prayer tab, your coordinates are temporarily transmitted to **OpenStreetMap's Overpass API** (`overpass-api.de`) — a free, open-source service — solely to retrieve a list of nearby places of worship. This is a one-time request per search; your coordinates are **not stored** by Qandil on any server, and no account or key is required.
 - **Data Handling:** 
-  - Your location data is **never transmitted** over the internet to any external server, cloud service, or third party.
+  - For prayer times and Qibla, your location data is **never transmitted** over the internet.
+  - For the optional Nearby Mosques search, only the coordinates are sent to OpenStreetMap — no device identifiers, no account data.
   - Location coordinates are only stored locally in your device's secure SQLite database so prayer times can be computed without requesting GPS permissions repeatedly.
   - You can decline location permissions at any time through your operating system settings. The app provides manual location selection and will function properly with manual settings.
 
@@ -126,8 +128,10 @@ If you have any questions, suggestions, or concerns regarding this Privacy Polic
 - **سبب الحاجة إلى الموقع:** تُستخدم الإحداثيات **محلياً داخل هاتفك فقط** للغرضين التاليين:
   1. حساب المواقيت الفلكية الدقيقة للصلوات الخمس والشروق اعتماداً على الهيئة أو المنهج الحسابي المختار (مثل الهيئة المصرية العامة للمساحة، أم القرى، رابطة العالم الإسلامي، جامعة العلوم الإسلامية بكراتشي، أو الاتحاد الإسلامي لأمريكا الشمالية).
   2. تحديد زاوية واتجاه القبلة الدقيق نحو الكعبة المشرفة بمكة المكرمة عبر بوصلة القبلة.
+  3. *(اختياري)* عند ضغطك على زر **"بحث عن المساجد القريبة"** في تبويب الصلاة، تُرسَل إحداثياتك مؤقتاً إلى **OpenStreetMap Overpass API** (`overpass-api.de`) — وهي خدمة مجانية مفتوحة المصدر — للحصول فقط على قائمة بأماكن العبادة القريبة. هذا الطلب يحدث مرة واحدة عند كل بحث؛ ولا تُخزَّن إحداثياتك على أي خادم من طرف قنديل، ولا يُشترط أي حساب أو مفتاح.
 - **كيفية التعامل مع بيانات الموقع:**
-  - **لا يتم أبداً إرسال إحداثياتك** عبر شبكة الإنترنت إلى أي خادم خارجي أو طرف ثالث.
+  - لأغراض مواقيت الصلاة والقبلة، **لا يتم أبداً إرسال إحداثياتك** عبر شبكة الإنترنت.
+  - لأغراض البحث الاختياري عن المساجد القريبة، تُرسَل الإحداثيات فقط إلى OpenStreetMap — دون أي معرّف للجهاز أو حساب مستخدم.
   - تُحفظ الإحداثيات محلياً فقط في قاعدة بيانات الهاتف المشفرة حتى لا يطلب التطبيق إذن الموقع باستمرار.
   - يمكنك إلغاء صلاحية الموقع في أي وقت عبر إعدادات نظام التشغيل بهاتفك، كما يتيح التطبيق تحديد المدينة يدوياً دون الحاجة لتشغيل الـ GPS.
 

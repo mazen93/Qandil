@@ -40,6 +40,9 @@ class SettingsCubit extends Cubit<SettingsState> {
     switch (result) {
       case Success(:final value):
         emit(SettingsState(settings: value, isLoaded: true));
+        if (value.notificationsEnabled) {
+          await _notificationService?.requestNotificationsPermission();
+        }
         await _notificationService?.rescheduleRollingWindow(value);
       case FailureResult(:final failure):
         emit(
@@ -129,6 +132,9 @@ class SettingsCubit extends Cubit<SettingsState> {
   }
 
   Future<void> updateNotificationsEnabled(bool enabled) async {
+    if (enabled) {
+      await _notificationService?.requestNotificationsPermission();
+    }
     await _persist(
       state.settings.copyWith(notificationsEnabled: enabled),
       reschedule: true,

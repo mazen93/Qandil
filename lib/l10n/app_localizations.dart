@@ -2043,6 +2043,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to Home'**
   String get backToHome;
+
+  /// Tab label for nearby mosques in the Prayer screen
+  ///
+  /// In en, this message translates to:
+  /// **'Mosques'**
+  String get nearbyMosquesTab;
+
+  /// Title for the nearby mosques page
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby Mosques'**
+  String get nearbyMosquesTitle;
+
+  /// Privacy notice shown at the top of the nearby mosques tab
+  ///
+  /// In en, this message translates to:
+  /// **'This search temporarily sends your coordinates to OpenStreetMap to find nearby mosques. No data is stored on any server.'**
+  String get nearbyMosquesPrivacyNotice;
+
+  /// Button to trigger mosque search
+  ///
+  /// In en, this message translates to:
+  /// **'Search for Nearby Mosques'**
+  String get nearbyMosquesSearch;
+
+  /// Button label to open directions to a mosque
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get nearbyMosquesDirections;
+
+  /// Message shown when no mosques are found
+  ///
+  /// In en, this message translates to:
+  /// **'No mosques found within 5 km. Pull down to refresh.'**
+  String get nearbyMosquesNoResults;
+
+  /// Retry button for mosque search errors
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get nearbyMosquesErrorRetry;
+
+  /// Loading message shown during mosque search
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for nearby mosques...'**
+  String get nearbyMosquesLoading;
 }
 
 class _AppLocalizationsDelegate

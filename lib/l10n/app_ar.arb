@@ -323,5 +323,13 @@
   "retry": "إعادة المحاولة",
   "notFoundTitle": "الصفحة غير موجودة",
   "notFoundMessage": "الصفحة التي تبحث عنها غير متوفرة.",
-  "backToHome": "العودة إلى الرئيسية"
+  "backToHome": "العودة إلى الرئيسية",
+  "nearbyMosquesTab": "المساجد",
+  "nearbyMosquesTitle": "أقرب المساجد",
+  "nearbyMosquesPrivacyNotice": "يتطلب هذا البحث إرسال إحداثيات موقعك مؤقتاً إلى OpenStreetMap للبحث عن المساجد القريبة. لا تُخزَّن هذه الإحداثيات على أي خادم.",
+  "nearbyMosquesSearch": "بحث عن المساجد القريبة",
+  "nearbyMosquesDirections": "الاتجاهات",
+  "nearbyMosquesNoResults": "لم يُعثر على مساجد في نطاق 5 كيلومتر. جرّب السحب للأسفل للتحديث.",
+  "nearbyMosquesErrorRetry": "إعادة المحاولة",
+  "nearbyMosquesLoading": "جارٍ البحث عن المساجد القريبة..."
 }
