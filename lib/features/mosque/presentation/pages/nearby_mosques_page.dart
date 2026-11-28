@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
@@ -9,10 +11,10 @@ import '../../domain/entities/nearby_mosque.dart';
 import '../cubit/nearby_mosques_cubit.dart';
 import '../cubit/nearby_mosques_state.dart';
 
-/// Tab view that shows nearby mosques fetched from OpenStreetMap.
+/// Tab view that displays nearby mosques fetched from OpenStreetMap.
 ///
-/// Handles location permissions, GPS disabled state, offline states,
-/// and directions launch with clear feedback and retry mechanisms.
+/// Automatically initiates search on tab display without requiring manual click.
+/// Allows direct opening of Google Maps app for directions.
 class NearbyMosquesPage extends StatefulWidget {
   const NearbyMosquesPage({
     super.key,
@@ -38,6 +40,13 @@ class _NearbyMosquesPageState extends State<NearbyMosquesPage>
   void initState() {
     super.initState();
     _cubit = context.read<NearbyMosquesCubit>();
+    // Automatically load mosques when navigating to this tab
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (_cubit.state is NearbyMosquesInitial) {
+        _load();
+      }
+    });
   }
 
   void _load() {
@@ -54,25 +63,31 @@ class _NearbyMosquesPageState extends State<NearbyMosquesPage>
     );
   }
 
+  /// Opens directions directly in Google Maps (or native maps on iOS/Android).
   Future<void> _openDirections(NearbyMosque mosque, String lang) async {
-    final name = Uri.encodeComponent(mosque.localizedName(lang));
+    final query = '${mosque.lat},${mosque.lon}';
 
-    final geoUri = Uri.parse(
-      'geo:${mosque.lat},${mosque.lon}?q=${mosque.lat},${mosque.lon}($name)',
-    );
-    final appleUri = Uri.parse(
-      'https://maps.apple.com/?ll=${mosque.lat},${mosque.lon}&q=$name',
-    );
-    final webMapsUri = Uri.parse(
-      'https://www.google.com/maps/search/?api=1&query=${mosque.lat},${mosque.lon}',
+    // 1. Google Maps Universal Navigation URL
+    final googleMapsNavUri = Uri.parse(
+      'https://www.google.com/maps/dir/?api=1&destination=$query',
     );
 
-    if (await canLaunchUrl(geoUri)) {
-      await launchUrl(geoUri);
-    } else if (await canLaunchUrl(appleUri)) {
-      await launchUrl(appleUri, mode: LaunchMode.externalApplication);
-    } else if (await canLaunchUrl(webMapsUri)) {
-      await launchUrl(webMapsUri, mode: LaunchMode.externalApplication);
+    // 2. Platform-specific Google Maps app URL schemes
+    final googleMapsAppUri = Platform.isIOS
+        ? Uri.parse('comgooglemaps://?daddr=$query&directionsmode=driving')
+        : Uri.parse('google.navigation:q=$query');
+
+    // 3. Fallback Geo URI for Android / Apple Maps for iOS
+    final fallbackUri = Platform.isIOS
+        ? Uri.parse('https://maps.apple.com/?daddr=$query')
+        : Uri.parse('geo:$query?q=$query');
+
+    if (await canLaunchUrl(googleMapsAppUri)) {
+      await launchUrl(googleMapsAppUri);
+    } else if (await canLaunchUrl(googleMapsNavUri)) {
+      await launchUrl(googleMapsNavUri, mode: LaunchMode.externalApplication);
+    } else if (await canLaunchUrl(fallbackUri)) {
+      await launchUrl(fallbackUri, mode: LaunchMode.externalApplication);
     }
   }
 
@@ -81,54 +96,21 @@ class _NearbyMosquesPageState extends State<NearbyMosquesPage>
     super.build(context);
     final l10n = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    final theme = Theme.of(context);
 
     return BlocBuilder<NearbyMosquesCubit, NearbyMosquesState>(
       builder: (context, state) {
         return RefreshIndicator(
           onRefresh: () async => _refresh(),
           child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
-              // ── Privacy Notice ───────────────────────────────────────────
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 8),
-                  child: Card(
-                    color: theme.colorScheme.surfaceContainerHighest,
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.all(14),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(
-                            Icons.info_outline_rounded,
-                            size: 20,
-                            color: AppColors.lantern,
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              l10n.nearbyMosquesPrivacyNotice,
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 12)),
 
               // ── State-driven content ─────────────────────────────────────
               switch (state) {
-                NearbyMosquesInitial() => SliverFillRemaining(
-                    child: _CenteredAction(
-                      icon: Icons.search_rounded,
-                      label: l10n.nearbyMosquesSearch,
-                      onTap: _load,
-                    ),
-                  ),
-                NearbyMosquesLoading() => SliverFillRemaining(
+                NearbyMosquesInitial() ||
+                NearbyMosquesLoading() =>
+                  SliverFillRemaining(
                     child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -242,7 +224,7 @@ class _CenteredAction extends StatelessWidget {
             ],
             FilledButton.icon(
               onPressed: onTap,
-              icon: const Icon(Icons.arrow_forward_rounded),
+              icon: const Icon(Icons.refresh_rounded),
               label: Text(label),
             ),
           ],
@@ -302,7 +284,7 @@ class _MosqueTile extends StatelessWidget {
             ),
           ],
         ),
-        trailing: TextButton.icon(
+        trailing: FilledButton.tonalIcon(
           onPressed: onDirections,
           icon: const Icon(Icons.directions_rounded, size: 18),
           label: Text(l10n.nearbyMosquesDirections),
