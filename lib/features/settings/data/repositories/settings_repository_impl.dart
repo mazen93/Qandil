@@ -90,6 +90,9 @@ class SettingsRepositoryImpl implements SettingsRepository {
           hifzReminderEnabled: Value(settings.hifzReminderEnabled),
           hifzReminderHour: Value(settings.hifzReminderHour),
           hifzReminderMinute: Value(settings.hifzReminderMinute),
+          salawatReminderEnabled: Value(settings.salawatReminderEnabled),
+          salawatIntervalHours: Value(settings.salawatIntervalHours),
+          salawatSilentMode: Value(settings.salawatSilentMode),
           updatedAt: Value(DateTime.now().toUtc()),
         ),
       );
@@ -163,6 +166,9 @@ class SettingsRepositoryImpl implements SettingsRepository {
       hifzReminderEnabled: row.hifzReminderEnabled,
       hifzReminderHour: row.hifzReminderHour,
       hifzReminderMinute: row.hifzReminderMinute,
+      salawatReminderEnabled: row.salawatReminderEnabled,
+      salawatIntervalHours: row.salawatIntervalHours,
+      salawatSilentMode: row.salawatSilentMode,
     );
   }
 }

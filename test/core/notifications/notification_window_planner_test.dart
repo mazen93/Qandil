@@ -131,6 +131,7 @@ void main() {
         tasbihReminderEnabled: false,
         morningAdhkarReminderEnabled: false,
         eveningAdhkarReminderEnabled: false,
+        salawatReminderEnabled: false,
       );
 
       final planned = NotificationWindowPlanner.planRollingSevenDayWindow(
@@ -175,6 +176,60 @@ void main() {
         ),
         isTrue,
       );
+    });
+
+    test(
+        'schedules Salawat reminders only during daytime hours (9..21) and never exceeds 56-item iOS budget',
+        () {
+      final now = DateTime(2026, 11, 26, 4, 0); // Thursday
+      const settings = AppSettings(
+        notificationsEnabled: true,
+        salawatReminderEnabled: true,
+        salawatIntervalHours: 2,
+        salawatSilentMode: true,
+      );
+
+      final planned = NotificationWindowPlanner.planRollingSevenDayWindow(
+        now: now,
+        settings: settings,
+        utcOffset: const Duration(hours: 2),
+      );
+
+      expect(planned.length, lessThanOrEqualTo(56));
+      final salawatItems = planned
+          .where((i) => i.channel == QandilNotificationChannel.salawat)
+          .toList();
+      expect(salawatItems, isNotEmpty);
+
+      for (final item in salawatItems) {
+        expect(item.scheduledAt.hour, greaterThanOrEqualTo(9));
+        expect(item.scheduledAt.hour, lessThanOrEqualTo(21));
+        expect(item.playSound, isFalse);
+      }
+    });
+
+    test('schedules Salawat reminders on Fridays only when intervalHours == 0',
+        () {
+      final now = DateTime(2026, 11, 26, 4, 0); // Thursday
+      const settings = AppSettings(
+        notificationsEnabled: true,
+        salawatReminderEnabled: true,
+        salawatIntervalHours: 0,
+      );
+
+      final planned = NotificationWindowPlanner.planRollingSevenDayWindow(
+        now: now,
+        settings: settings,
+        utcOffset: const Duration(hours: 2),
+      );
+
+      final salawatItems = planned
+          .where((i) => i.channel == QandilNotificationChannel.salawat)
+          .toList();
+      expect(salawatItems, isNotEmpty);
+      for (final item in salawatItems) {
+        expect(item.scheduledAt.weekday, DateTime.friday);
+      }
     });
   });
 }

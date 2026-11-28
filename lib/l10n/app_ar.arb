@@ -335,5 +335,12 @@
   "nearbyMosquesPermissionRequired": "يتطلب البحث عن أقرب المساجد إذن الوصول إلى موقعك الحالي.",
   "nearbyMosquesGrantPermission": "منح إذن الموقع",
   "nearbyMosquesLocationDisabled": "خدمة الموقع (GPS) مغلقة على جهازك. يُرجى تفعيلها للبحث عن المساجد القريبة.",
-  "nearbyMosquesOpenLocationSettings": "فتح إعدادات الموقع"
+  "nearbyMosquesOpenLocationSettings": "فتح إعدادات الموقع",
+  "notifSalawatReminderTitle": "تذكير الصلاة على النبي ﷺ",
+  "notifSalawatReminderSubtitle": "تذكير لطيف نهاراً فقط (٩ ص – ٩ م) دون إزعاج وقت النوم.",
+  "notifSalawatEvery2Hours": "كل ساعتين",
+  "notifSalawatEvery3Hours": "كل ٣ ساعات",
+  "notifSalawatEvery6Hours": "كل ٦ ساعات",
+  "notifSalawatFridayOnly": "الجمعة فقط",
+  "notifSalawatSilentMode": "صامت (إشعار بدون صوت)"
 }

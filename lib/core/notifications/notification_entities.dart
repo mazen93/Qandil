@@ -9,6 +9,7 @@ enum QandilNotificationChannel {
   prayer('qandil_prayer', 'Prayer Alerts & Adhan'),
   wird('qandil_wird', 'Daily Wird & Friday Reminders'),
   tasbih('qandil_tasbih', 'Daily Tasbih Reminders'),
+  salawat('qandil_salawat', 'Salawat on the Prophet'),
   general('qandil_general', 'General Qandil Notifications');
 
   const QandilNotificationChannel(this.id, this.defaultName);

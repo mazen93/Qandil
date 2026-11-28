@@ -101,6 +101,12 @@ class Settings extends Table {
   IntColumn get hifzReminderHour => integer().withDefault(const Constant(6))();
   IntColumn get hifzReminderMinute =>
       integer().withDefault(const Constant(30))();
+  BoolColumn get salawatReminderEnabled =>
+      boolean().withDefault(const Constant(true))();
+  IntColumn get salawatIntervalHours =>
+      integer().withDefault(const Constant(3))();
+  BoolColumn get salawatSilentMode =>
+      boolean().withDefault(const Constant(false))();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override

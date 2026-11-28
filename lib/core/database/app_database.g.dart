@@ -477,6 +477,34 @@ class $SettingsTable extends Settings
       type: DriftSqlType.int,
       requiredDuringInsert: false,
       defaultValue: const Constant(30));
+  static const VerificationMeta _salawatReminderEnabledMeta =
+      const VerificationMeta('salawatReminderEnabled');
+  @override
+  late final GeneratedColumn<bool> salawatReminderEnabled =
+      GeneratedColumn<bool>('salawat_reminder_enabled', aliasedName, false,
+          type: DriftSqlType.bool,
+          requiredDuringInsert: false,
+          defaultConstraints: GeneratedColumn.constraintIsAlways(
+              'CHECK ("salawat_reminder_enabled" IN (0, 1))'),
+          defaultValue: const Constant(true));
+  static const VerificationMeta _salawatIntervalHoursMeta =
+      const VerificationMeta('salawatIntervalHours');
+  @override
+  late final GeneratedColumn<int> salawatIntervalHours = GeneratedColumn<int>(
+      'salawat_interval_hours', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(3));
+  static const VerificationMeta _salawatSilentModeMeta =
+      const VerificationMeta('salawatSilentMode');
+  @override
+  late final GeneratedColumn<bool> salawatSilentMode = GeneratedColumn<bool>(
+      'salawat_silent_mode', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("salawat_silent_mode" IN (0, 1))'),
+      defaultValue: const Constant(false));
   static const VerificationMeta _updatedAtMeta =
       const VerificationMeta('updatedAt');
   @override
@@ -542,6 +570,9 @@ class $SettingsTable extends Settings
         hifzReminderEnabled,
         hifzReminderHour,
         hifzReminderMinute,
+        salawatReminderEnabled,
+        salawatIntervalHours,
+        salawatSilentMode,
         updatedAt
       ];
   @override
@@ -890,6 +921,24 @@ class $SettingsTable extends Settings
           hifzReminderMinute.isAcceptableOrUnknown(
               data['hifz_reminder_minute']!, _hifzReminderMinuteMeta));
     }
+    if (data.containsKey('salawat_reminder_enabled')) {
+      context.handle(
+          _salawatReminderEnabledMeta,
+          salawatReminderEnabled.isAcceptableOrUnknown(
+              data['salawat_reminder_enabled']!, _salawatReminderEnabledMeta));
+    }
+    if (data.containsKey('salawat_interval_hours')) {
+      context.handle(
+          _salawatIntervalHoursMeta,
+          salawatIntervalHours.isAcceptableOrUnknown(
+              data['salawat_interval_hours']!, _salawatIntervalHoursMeta));
+    }
+    if (data.containsKey('salawat_silent_mode')) {
+      context.handle(
+          _salawatSilentModeMeta,
+          salawatSilentMode.isAcceptableOrUnknown(
+              data['salawat_silent_mode']!, _salawatSilentModeMeta));
+    }
     if (data.containsKey('updated_at')) {
       context.handle(_updatedAtMeta,
           updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
@@ -1033,6 +1082,13 @@ class $SettingsTable extends Settings
           DriftSqlType.int, data['${effectivePrefix}hifz_reminder_hour'])!,
       hifzReminderMinute: attachedDatabase.typeMapping.read(
           DriftSqlType.int, data['${effectivePrefix}hifz_reminder_minute'])!,
+      salawatReminderEnabled: attachedDatabase.typeMapping.read(
+          DriftSqlType.bool,
+          data['${effectivePrefix}salawat_reminder_enabled'])!,
+      salawatIntervalHours: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}salawat_interval_hours'])!,
+      salawatSilentMode: attachedDatabase.typeMapping.read(
+          DriftSqlType.bool, data['${effectivePrefix}salawat_silent_mode'])!,
       updatedAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
     );
@@ -1100,6 +1156,9 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
   final bool hifzReminderEnabled;
   final int hifzReminderHour;
   final int hifzReminderMinute;
+  final bool salawatReminderEnabled;
+  final int salawatIntervalHours;
+  final bool salawatSilentMode;
   final DateTime updatedAt;
   const SettingRecord(
       {required this.id,
@@ -1157,6 +1216,9 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
       required this.hifzReminderEnabled,
       required this.hifzReminderHour,
       required this.hifzReminderMinute,
+      required this.salawatReminderEnabled,
+      required this.salawatIntervalHours,
+      required this.salawatSilentMode,
       required this.updatedAt});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1228,6 +1290,9 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
     map['hifz_reminder_enabled'] = Variable<bool>(hifzReminderEnabled);
     map['hifz_reminder_hour'] = Variable<int>(hifzReminderHour);
     map['hifz_reminder_minute'] = Variable<int>(hifzReminderMinute);
+    map['salawat_reminder_enabled'] = Variable<bool>(salawatReminderEnabled);
+    map['salawat_interval_hours'] = Variable<int>(salawatIntervalHours);
+    map['salawat_silent_mode'] = Variable<bool>(salawatSilentMode);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -1291,6 +1356,9 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
       hifzReminderEnabled: Value(hifzReminderEnabled),
       hifzReminderHour: Value(hifzReminderHour),
       hifzReminderMinute: Value(hifzReminderMinute),
+      salawatReminderEnabled: Value(salawatReminderEnabled),
+      salawatIntervalHours: Value(salawatIntervalHours),
+      salawatSilentMode: Value(salawatSilentMode),
       updatedAt: Value(updatedAt),
     );
   }
@@ -1388,6 +1456,11 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
           serializer.fromJson<bool>(json['hifzReminderEnabled']),
       hifzReminderHour: serializer.fromJson<int>(json['hifzReminderHour']),
       hifzReminderMinute: serializer.fromJson<int>(json['hifzReminderMinute']),
+      salawatReminderEnabled:
+          serializer.fromJson<bool>(json['salawatReminderEnabled']),
+      salawatIntervalHours:
+          serializer.fromJson<int>(json['salawatIntervalHours']),
+      salawatSilentMode: serializer.fromJson<bool>(json['salawatSilentMode']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -1463,6 +1536,9 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
       'hifzReminderEnabled': serializer.toJson<bool>(hifzReminderEnabled),
       'hifzReminderHour': serializer.toJson<int>(hifzReminderHour),
       'hifzReminderMinute': serializer.toJson<int>(hifzReminderMinute),
+      'salawatReminderEnabled': serializer.toJson<bool>(salawatReminderEnabled),
+      'salawatIntervalHours': serializer.toJson<int>(salawatIntervalHours),
+      'salawatSilentMode': serializer.toJson<bool>(salawatSilentMode),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -1523,6 +1599,9 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
           bool? hifzReminderEnabled,
           int? hifzReminderHour,
           int? hifzReminderMinute,
+          bool? salawatReminderEnabled,
+          int? salawatIntervalHours,
+          bool? salawatSilentMode,
           DateTime? updatedAt}) =>
       SettingRecord(
         id: id ?? this.id,
@@ -1602,6 +1681,10 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
         hifzReminderEnabled: hifzReminderEnabled ?? this.hifzReminderEnabled,
         hifzReminderHour: hifzReminderHour ?? this.hifzReminderHour,
         hifzReminderMinute: hifzReminderMinute ?? this.hifzReminderMinute,
+        salawatReminderEnabled:
+            salawatReminderEnabled ?? this.salawatReminderEnabled,
+        salawatIntervalHours: salawatIntervalHours ?? this.salawatIntervalHours,
+        salawatSilentMode: salawatSilentMode ?? this.salawatSilentMode,
         updatedAt: updatedAt ?? this.updatedAt,
       );
   SettingRecord copyWithCompanion(SettingsCompanion data) {
@@ -1765,6 +1848,15 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
       hifzReminderMinute: data.hifzReminderMinute.present
           ? data.hifzReminderMinute.value
           : this.hifzReminderMinute,
+      salawatReminderEnabled: data.salawatReminderEnabled.present
+          ? data.salawatReminderEnabled.value
+          : this.salawatReminderEnabled,
+      salawatIntervalHours: data.salawatIntervalHours.present
+          ? data.salawatIntervalHours.value
+          : this.salawatIntervalHours,
+      salawatSilentMode: data.salawatSilentMode.present
+          ? data.salawatSilentMode.value
+          : this.salawatSilentMode,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -1830,6 +1922,9 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
           ..write('hifzReminderEnabled: $hifzReminderEnabled, ')
           ..write('hifzReminderHour: $hifzReminderHour, ')
           ..write('hifzReminderMinute: $hifzReminderMinute, ')
+          ..write('salawatReminderEnabled: $salawatReminderEnabled, ')
+          ..write('salawatIntervalHours: $salawatIntervalHours, ')
+          ..write('salawatSilentMode: $salawatSilentMode, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -1892,6 +1987,9 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
         hifzReminderEnabled,
         hifzReminderHour,
         hifzReminderMinute,
+        salawatReminderEnabled,
+        salawatIntervalHours,
+        salawatSilentMode,
         updatedAt
       ]);
   @override
@@ -1958,6 +2056,9 @@ class SettingRecord extends DataClass implements Insertable<SettingRecord> {
           other.hifzReminderEnabled == this.hifzReminderEnabled &&
           other.hifzReminderHour == this.hifzReminderHour &&
           other.hifzReminderMinute == this.hifzReminderMinute &&
+          other.salawatReminderEnabled == this.salawatReminderEnabled &&
+          other.salawatIntervalHours == this.salawatIntervalHours &&
+          other.salawatSilentMode == this.salawatSilentMode &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -2017,6 +2118,9 @@ class SettingsCompanion extends UpdateCompanion<SettingRecord> {
   final Value<bool> hifzReminderEnabled;
   final Value<int> hifzReminderHour;
   final Value<int> hifzReminderMinute;
+  final Value<bool> salawatReminderEnabled;
+  final Value<int> salawatIntervalHours;
+  final Value<bool> salawatSilentMode;
   final Value<DateTime> updatedAt;
   const SettingsCompanion({
     this.id = const Value.absent(),
@@ -2074,6 +2178,9 @@ class SettingsCompanion extends UpdateCompanion<SettingRecord> {
     this.hifzReminderEnabled = const Value.absent(),
     this.hifzReminderHour = const Value.absent(),
     this.hifzReminderMinute = const Value.absent(),
+    this.salawatReminderEnabled = const Value.absent(),
+    this.salawatIntervalHours = const Value.absent(),
+    this.salawatSilentMode = const Value.absent(),
     this.updatedAt = const Value.absent(),
   });
   SettingsCompanion.insert({
@@ -2132,6 +2239,9 @@ class SettingsCompanion extends UpdateCompanion<SettingRecord> {
     this.hifzReminderEnabled = const Value.absent(),
     this.hifzReminderHour = const Value.absent(),
     this.hifzReminderMinute = const Value.absent(),
+    this.salawatReminderEnabled = const Value.absent(),
+    this.salawatIntervalHours = const Value.absent(),
+    this.salawatSilentMode = const Value.absent(),
     this.updatedAt = const Value.absent(),
   });
   static Insertable<SettingRecord> custom({
@@ -2190,6 +2300,9 @@ class SettingsCompanion extends UpdateCompanion<SettingRecord> {
     Expression<bool>? hifzReminderEnabled,
     Expression<int>? hifzReminderHour,
     Expression<int>? hifzReminderMinute,
+    Expression<bool>? salawatReminderEnabled,
+    Expression<int>? salawatIntervalHours,
+    Expression<bool>? salawatSilentMode,
     Expression<DateTime>? updatedAt,
   }) {
     return RawValuesInsertable({
@@ -2287,6 +2400,11 @@ class SettingsCompanion extends UpdateCompanion<SettingRecord> {
       if (hifzReminderHour != null) 'hifz_reminder_hour': hifzReminderHour,
       if (hifzReminderMinute != null)
         'hifz_reminder_minute': hifzReminderMinute,
+      if (salawatReminderEnabled != null)
+        'salawat_reminder_enabled': salawatReminderEnabled,
+      if (salawatIntervalHours != null)
+        'salawat_interval_hours': salawatIntervalHours,
+      if (salawatSilentMode != null) 'salawat_silent_mode': salawatSilentMode,
       if (updatedAt != null) 'updated_at': updatedAt,
     });
   }
@@ -2347,6 +2465,9 @@ class SettingsCompanion extends UpdateCompanion<SettingRecord> {
       Value<bool>? hifzReminderEnabled,
       Value<int>? hifzReminderHour,
       Value<int>? hifzReminderMinute,
+      Value<bool>? salawatReminderEnabled,
+      Value<int>? salawatIntervalHours,
+      Value<bool>? salawatSilentMode,
       Value<DateTime>? updatedAt}) {
     return SettingsCompanion(
       id: id ?? this.id,
@@ -2425,6 +2546,10 @@ class SettingsCompanion extends UpdateCompanion<SettingRecord> {
       hifzReminderEnabled: hifzReminderEnabled ?? this.hifzReminderEnabled,
       hifzReminderHour: hifzReminderHour ?? this.hifzReminderHour,
       hifzReminderMinute: hifzReminderMinute ?? this.hifzReminderMinute,
+      salawatReminderEnabled:
+          salawatReminderEnabled ?? this.salawatReminderEnabled,
+      salawatIntervalHours: salawatIntervalHours ?? this.salawatIntervalHours,
+      salawatSilentMode: salawatSilentMode ?? this.salawatSilentMode,
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }
@@ -2621,6 +2746,16 @@ class SettingsCompanion extends UpdateCompanion<SettingRecord> {
     if (hifzReminderMinute.present) {
       map['hifz_reminder_minute'] = Variable<int>(hifzReminderMinute.value);
     }
+    if (salawatReminderEnabled.present) {
+      map['salawat_reminder_enabled'] =
+          Variable<bool>(salawatReminderEnabled.value);
+    }
+    if (salawatIntervalHours.present) {
+      map['salawat_interval_hours'] = Variable<int>(salawatIntervalHours.value);
+    }
+    if (salawatSilentMode.present) {
+      map['salawat_silent_mode'] = Variable<bool>(salawatSilentMode.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -2688,6 +2823,9 @@ class SettingsCompanion extends UpdateCompanion<SettingRecord> {
           ..write('hifzReminderEnabled: $hifzReminderEnabled, ')
           ..write('hifzReminderHour: $hifzReminderHour, ')
           ..write('hifzReminderMinute: $hifzReminderMinute, ')
+          ..write('salawatReminderEnabled: $salawatReminderEnabled, ')
+          ..write('salawatIntervalHours: $salawatIntervalHours, ')
+          ..write('salawatSilentMode: $salawatSilentMode, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -9586,6 +9724,9 @@ typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
   Value<bool> hifzReminderEnabled,
   Value<int> hifzReminderHour,
   Value<int> hifzReminderMinute,
+  Value<bool> salawatReminderEnabled,
+  Value<int> salawatIntervalHours,
+  Value<bool> salawatSilentMode,
   Value<DateTime> updatedAt,
 });
 typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
@@ -9644,6 +9785,9 @@ typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
   Value<bool> hifzReminderEnabled,
   Value<int> hifzReminderHour,
   Value<int> hifzReminderMinute,
+  Value<bool> salawatReminderEnabled,
+  Value<int> salawatIntervalHours,
+  Value<bool> salawatSilentMode,
   Value<DateTime> updatedAt,
 });
 
@@ -9870,6 +10014,18 @@ class $$SettingsTableFilterComposer
 
   ColumnFilters<int> get hifzReminderMinute => $composableBuilder(
       column: $table.hifzReminderMinute,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get salawatReminderEnabled => $composableBuilder(
+      column: $table.salawatReminderEnabled,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get salawatIntervalHours => $composableBuilder(
+      column: $table.salawatIntervalHours,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get salawatSilentMode => $composableBuilder(
+      column: $table.salawatSilentMode,
       builder: (column) => ColumnFilters(column));
 
   ColumnFilters<DateTime> get updatedAt => $composableBuilder(
@@ -10103,6 +10259,18 @@ class $$SettingsTableOrderingComposer
       column: $table.hifzReminderMinute,
       builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<bool> get salawatReminderEnabled => $composableBuilder(
+      column: $table.salawatReminderEnabled,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get salawatIntervalHours => $composableBuilder(
+      column: $table.salawatIntervalHours,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get salawatSilentMode => $composableBuilder(
+      column: $table.salawatSilentMode,
+      builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
       column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
 }
@@ -10283,6 +10451,15 @@ class $$SettingsTableAnnotationComposer
   GeneratedColumn<int> get hifzReminderMinute => $composableBuilder(
       column: $table.hifzReminderMinute, builder: (column) => column);
 
+  GeneratedColumn<bool> get salawatReminderEnabled => $composableBuilder(
+      column: $table.salawatReminderEnabled, builder: (column) => column);
+
+  GeneratedColumn<int> get salawatIntervalHours => $composableBuilder(
+      column: $table.salawatIntervalHours, builder: (column) => column);
+
+  GeneratedColumn<bool> get salawatSilentMode => $composableBuilder(
+      column: $table.salawatSilentMode, builder: (column) => column);
+
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
@@ -10368,6 +10545,9 @@ class $$SettingsTableTableManager extends RootTableManager<
             Value<bool> hifzReminderEnabled = const Value.absent(),
             Value<int> hifzReminderHour = const Value.absent(),
             Value<int> hifzReminderMinute = const Value.absent(),
+            Value<bool> salawatReminderEnabled = const Value.absent(),
+            Value<int> salawatIntervalHours = const Value.absent(),
+            Value<bool> salawatSilentMode = const Value.absent(),
             Value<DateTime> updatedAt = const Value.absent(),
           }) =>
               SettingsCompanion(
@@ -10426,6 +10606,9 @@ class $$SettingsTableTableManager extends RootTableManager<
             hifzReminderEnabled: hifzReminderEnabled,
             hifzReminderHour: hifzReminderHour,
             hifzReminderMinute: hifzReminderMinute,
+            salawatReminderEnabled: salawatReminderEnabled,
+            salawatIntervalHours: salawatIntervalHours,
+            salawatSilentMode: salawatSilentMode,
             updatedAt: updatedAt,
           ),
           createCompanionCallback: ({
@@ -10484,6 +10667,9 @@ class $$SettingsTableTableManager extends RootTableManager<
             Value<bool> hifzReminderEnabled = const Value.absent(),
             Value<int> hifzReminderHour = const Value.absent(),
             Value<int> hifzReminderMinute = const Value.absent(),
+            Value<bool> salawatReminderEnabled = const Value.absent(),
+            Value<int> salawatIntervalHours = const Value.absent(),
+            Value<bool> salawatSilentMode = const Value.absent(),
             Value<DateTime> updatedAt = const Value.absent(),
           }) =>
               SettingsCompanion.insert(
@@ -10542,6 +10728,9 @@ class $$SettingsTableTableManager extends RootTableManager<
             hifzReminderEnabled: hifzReminderEnabled,
             hifzReminderHour: hifzReminderHour,
             hifzReminderMinute: hifzReminderMinute,
+            salawatReminderEnabled: salawatReminderEnabled,
+            salawatIntervalHours: salawatIntervalHours,
+            salawatSilentMode: salawatSilentMode,
             updatedAt: updatedAt,
           ),
           withReferenceMapper: (p0) => p0

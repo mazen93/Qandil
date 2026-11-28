@@ -1484,5 +1484,33 @@
   "nearbyMosquesOpenLocationSettings": "Open Location Settings",
   "@nearbyMosquesOpenLocationSettings": {
     "description": "Button to open location settings"
+  },
+  "notifSalawatReminderTitle": "Salawat on the Prophet ﷺ",
+  "@notifSalawatReminderTitle": {
+    "description": "Title for periodic Salawat reminder card"
+  },
+  "notifSalawatReminderSubtitle": "Gentle daytime reminders (9 AM – 9 PM only, quiet at night).",
+  "@notifSalawatReminderSubtitle": {
+    "description": "Subtitle explaining daytime-only quiet hours for Salawat reminders"
+  },
+  "notifSalawatEvery2Hours": "Every 2h",
+  "@notifSalawatEvery2Hours": {
+    "description": "Salawat reminder frequency every 2 hours"
+  },
+  "notifSalawatEvery3Hours": "Every 3h",
+  "@notifSalawatEvery3Hours": {
+    "description": "Salawat reminder frequency every 3 hours"
+  },
+  "notifSalawatEvery6Hours": "Every 6h",
+  "@notifSalawatEvery6Hours": {
+    "description": "Salawat reminder frequency every 6 hours"
+  },
+  "notifSalawatFridayOnly": "Fridays only",
+  "@notifSalawatFridayOnly": {
+    "description": "Salawat reminder frequency Fridays only"
+  },
+  "notifSalawatSilentMode": "Silent (no sound)",
+  "@notifSalawatSilentMode": {
+    "description": "Toggle for silent Salawat notifications"
   }
 }

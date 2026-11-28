@@ -228,6 +228,21 @@ class SettingsCubit extends Cubit<SettingsState> {
     );
   }
 
+  Future<void> updateSalawatReminder({
+    bool? enabled,
+    int? intervalHours,
+    bool? silentMode,
+  }) async {
+    await _persist(
+      state.settings.copyWith(
+        salawatReminderEnabled: enabled,
+        salawatIntervalHours: intervalHours,
+        salawatSilentMode: silentMode,
+      ),
+      reschedule: true,
+    );
+  }
+
   Future<void> updateReaderFontSize(double fontSize) async {
     final clamped = fontSize.clamp(18.0, 42.0);
     await _persist(state.settings.copyWith(readerFontSize: clamped));

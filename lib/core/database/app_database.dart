@@ -33,7 +33,7 @@ class AppDatabase extends _$AppDatabase {
   static const Duration quranCacheMaxAge = Duration(days: 7);
 
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration {
@@ -128,6 +128,11 @@ class AppDatabase extends _$AppDatabase {
           await m.addColumn(settings, settings.hifzReminderEnabled);
           await m.addColumn(settings, settings.hifzReminderHour);
           await m.addColumn(settings, settings.hifzReminderMinute);
+        }
+        if (from < 12) {
+          await m.addColumn(settings, settings.salawatReminderEnabled);
+          await m.addColumn(settings, settings.salawatIntervalHours);
+          await m.addColumn(settings, settings.salawatSilentMode);
         }
       },
       beforeOpen: (OpeningDetails details) async {

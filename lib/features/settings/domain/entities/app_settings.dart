@@ -75,6 +75,9 @@ class AppSettings {
     this.hifzReminderEnabled = false,
     this.hifzReminderHour = 6,
     this.hifzReminderMinute = 30,
+    this.salawatReminderEnabled = true,
+    this.salawatIntervalHours = 3,
+    this.salawatSilentMode = false,
   });
 
   final String languageCode;
@@ -124,6 +127,9 @@ class AppSettings {
   final bool hifzReminderEnabled;
   final int hifzReminderHour;
   final int hifzReminderMinute;
+  final bool salawatReminderEnabled;
+  final int salawatIntervalHours;
+  final bool salawatSilentMode;
 
   Locale get locale => Locale(languageCode);
 
@@ -178,6 +184,9 @@ class AppSettings {
     bool? hifzReminderEnabled,
     int? hifzReminderHour,
     int? hifzReminderMinute,
+    bool? salawatReminderEnabled,
+    int? salawatIntervalHours,
+    bool? salawatSilentMode,
   }) {
     return AppSettings(
       languageCode: languageCode ?? this.languageCode,
@@ -265,6 +274,10 @@ class AppSettings {
           (hifzReminderHour ?? this.hifzReminderHour).clamp(0, 23),
       hifzReminderMinute:
           (hifzReminderMinute ?? this.hifzReminderMinute).clamp(0, 59),
+      salawatReminderEnabled:
+          salawatReminderEnabled ?? this.salawatReminderEnabled,
+      salawatIntervalHours: salawatIntervalHours ?? this.salawatIntervalHours,
+      salawatSilentMode: salawatSilentMode ?? this.salawatSilentMode,
     );
   }
 
@@ -335,7 +348,10 @@ class AppSettings {
           hifzCatchUpModeEnabled == other.hifzCatchUpModeEnabled &&
           hifzReminderEnabled == other.hifzReminderEnabled &&
           hifzReminderHour == other.hifzReminderHour &&
-          hifzReminderMinute == other.hifzReminderMinute;
+          hifzReminderMinute == other.hifzReminderMinute &&
+          salawatReminderEnabled == other.salawatReminderEnabled &&
+          salawatIntervalHours == other.salawatIntervalHours &&
+          salawatSilentMode == other.salawatSilentMode;
 
   @override
   int get hashCode => Object.hashAll([
@@ -386,5 +402,8 @@ class AppSettings {
         hifzReminderEnabled,
         hifzReminderHour,
         hifzReminderMinute,
+        salawatReminderEnabled,
+        salawatIntervalHours,
+        salawatSilentMode,
       ]);
 }

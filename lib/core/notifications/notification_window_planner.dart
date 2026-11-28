@@ -264,12 +264,103 @@ abstract final class NotificationWindowPlanner {
       }
     }
 
-    // Sort strictly chronologically and enforce the iOS <64 budget (maxPendingBudget = 56)
+    // 8. Periodic Salawat on the Prophet ﷺ (daytime only: 09:00–21:00).
+    //    Schedule for the next 2 days (Today & Tomorrow) so near-term reminders
+    //    always fire without flooding the 56-item iOS budget.
+    if (settings.salawatReminderEnabled) {
+      final salawatItems = _planSalawatReminders(
+        now: now,
+        startDay: startDay,
+        intervalHours: settings.salawatIntervalHours,
+        playSound: !settings.salawatSilentMode,
+        isAr: isAr,
+      );
+      candidates.addAll(salawatItems);
+    }
+
+    // Sort strictly chronologically and enforce the iOS <64 budget (maxPendingBudget = 56).
+    // Never evict Prayer notifications when trimming to maxPendingBudget.
     candidates.sort((a, b) => a.scheduledAt.compareTo(b.scheduledAt));
     if (candidates.length > maxPendingBudget) {
-      return candidates.sublist(0, maxPendingBudget);
+      final prayers = candidates
+          .where((i) => i.channel == QandilNotificationChannel.prayer)
+          .toList();
+      final nonPrayers = candidates
+          .where((i) => i.channel != QandilNotificationChannel.prayer)
+          .toList();
+
+      final remainingForNonPrayers =
+          (maxPendingBudget - prayers.length).clamp(0, nonPrayers.length);
+      final kept = <PlannedNotificationItem>[
+        ...prayers,
+        ...nonPrayers.sublist(0, remainingForNonPrayers),
+      ]..sort((a, b) => a.scheduledAt.compareTo(b.scheduledAt));
+      return kept;
     }
+
     return candidates;
+  }
+
+  static List<PlannedNotificationItem> _planSalawatReminders({
+    required DateTime now,
+    required DateTime startDay,
+    required int intervalHours,
+    required bool playSound,
+    required bool isAr,
+  }) {
+    // Daytime quiet-hours guard: only schedule between 09:00 and 21:00.
+    final hours = switch (intervalHours) {
+      2 => const [9, 11, 13, 15, 17, 19, 21],
+      6 => const [9, 15, 21],
+      0 => const [9, 12, 15, 18], // Friday only
+      _ => const [9, 12, 15, 18, 21], // Default: every 3 hours
+    };
+    final fridayOnly = intervalHours == 0;
+    final daysToPlan = fridayOnly ? rollingWindowDays : 2;
+
+    const arBodies = [
+      'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ ﷺ',
+      'صَلُّوا عَلَى مَنْ يُنَادِي يَوْمَ الْقِيَامَةِ: أُمَّتِي أُمَّتِي ﷺ',
+      'مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْراً ﷺ',
+      'أَكْثِرُوا مِنَ الصَّلَاةِ عَلَى النَّبِيِّ ﷺ',
+    ];
+    const enBodies = [
+      'O Allah, send peace and blessings upon Prophet Muhammad ﷺ.',
+      'Send blessings upon the Prophet ﷺ — Allah blesses you tenfold in return.',
+      'Remember to send peace and blessings upon Prophet Muhammad ﷺ.',
+      'Increase your Salawat upon the Prophet ﷺ today.',
+    ];
+
+    final items = <PlannedNotificationItem>[];
+    var phraseIdx = 0;
+
+    for (var dayIdx = 0; dayIdx < daysToPlan; dayIdx++) {
+      final day = startDay.add(Duration(days: dayIdx));
+      if (fridayOnly && day.weekday != DateTime.friday) continue;
+
+      for (var hIdx = 0; hIdx < hours.length; hIdx++) {
+        final triggerTime = DateTime(day.year, day.month, day.day, hours[hIdx]);
+        if (!triggerTime.isAfter(now)) continue;
+
+        final body = isAr
+            ? arBodies[phraseIdx % arBodies.length]
+            : enBodies[phraseIdx % enBodies.length];
+        phraseIdx++;
+
+        items.add(
+          PlannedNotificationItem(
+            id: 8000 + (dayIdx * 10) + hIdx,
+            channel: QandilNotificationChannel.salawat,
+            title: isAr ? 'صلِّ على محمد ﷺ' : 'Send Blessings Upon Muhammad ﷺ',
+            body: body,
+            scheduledAt: triggerTime,
+            playSound: playSound,
+            payload: 'salawat:daily',
+          ),
+        );
+      }
+    }
+    return items;
   }
 
   static String _localizedPrayerName(PrayerSlot slot, {required bool isAr}) {

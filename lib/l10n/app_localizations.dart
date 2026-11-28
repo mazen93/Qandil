@@ -2115,6 +2115,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Location Settings'**
   String get nearbyMosquesOpenLocationSettings;
+
+  /// Title for periodic Salawat reminder card
+  ///
+  /// In en, this message translates to:
+  /// **'Salawat on the Prophet ﷺ'**
+  String get notifSalawatReminderTitle;
+
+  /// Subtitle explaining daytime-only quiet hours for Salawat reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle daytime reminders (9 AM – 9 PM only, quiet at night).'**
+  String get notifSalawatReminderSubtitle;
+
+  /// Salawat reminder frequency every 2 hours
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2h'**
+  String get notifSalawatEvery2Hours;
+
+  /// Salawat reminder frequency every 3 hours
+  ///
+  /// In en, this message translates to:
+  /// **'Every 3h'**
+  String get notifSalawatEvery3Hours;
+
+  /// Salawat reminder frequency every 6 hours
+  ///
+  /// In en, this message translates to:
+  /// **'Every 6h'**
+  String get notifSalawatEvery6Hours;
+
+  /// Salawat reminder frequency Fridays only
+  ///
+  /// In en, this message translates to:
+  /// **'Fridays only'**
+  String get notifSalawatFridayOnly;
+
+  /// Toggle for silent Salawat notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Silent (no sound)'**
+  String get notifSalawatSilentMode;
 }
 
 class _AppLocalizationsDelegate

@@ -95,11 +95,12 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
 
     for (final channel in QandilNotificationChannel.values) {
       final isPrayer = channel == QandilNotificationChannel.prayer;
+      final isSalawat = channel == QandilNotificationChannel.salawat;
       await androidImplementation.createNotificationChannel(
         AndroidNotificationChannel(
           isPrayer ? _prayerAdhanChannelId : channel.id,
           channel.defaultName,
-          importance: Importance.max,
+          importance: isSalawat ? Importance.defaultImportance : Importance.max,
           playSound: true,
           sound: isPrayer
               ? const RawResourceAndroidNotificationSound('adhan')
@@ -201,14 +202,16 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
 
   NotificationDetails _buildDetails(PlannedNotificationItem item) {
     final isPrayerChannel = item.channel == QandilNotificationChannel.prayer;
+    final isSalawatChannel = item.channel == QandilNotificationChannel.salawat;
     final androidChannelId = isPrayerChannel
         ? (item.playSound ? _prayerAdhanChannelId : _prayerSilentChannelId)
         : item.channel.id;
     final androidDetails = AndroidNotificationDetails(
       androidChannelId,
       item.channel.defaultName,
-      importance: Importance.max,
-      priority: Priority.high,
+      importance:
+          isSalawatChannel ? Importance.defaultImportance : Importance.max,
+      priority: isSalawatChannel ? Priority.defaultPriority : Priority.high,
       playSound: item.playSound,
       sound: isPrayerChannel && item.playSound
           ? const RawResourceAndroidNotificationSound('adhan')
@@ -226,7 +229,9 @@ class FlutterLocalNotificationGateway implements LocalNotificationGateway {
       sound: isPrayerChannel && item.playSound ? 'adhan.caf' : null,
       interruptionLevel: isPrayerChannel
           ? InterruptionLevel.timeSensitive
-          : InterruptionLevel.active,
+          : (isSalawatChannel && !item.playSound
+              ? InterruptionLevel.passive
+              : InterruptionLevel.active),
     );
 
     return NotificationDetails(

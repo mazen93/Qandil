@@ -368,6 +368,76 @@ class NotificationSettingsPage extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: 10),
+
+              // 9. Periodic Salawat on the Prophet ﷺ (daytime only)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.notifSalawatReminderTitle,
+                                  style: Theme.of(context).textTheme.titleMedium,
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  l10n.notifSalawatReminderSubtitle,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Switch(
+                            value: settings.salawatReminderEnabled,
+                            onChanged: (val) =>
+                                cubit.updateSalawatReminder(enabled: val),
+                          ),
+                        ],
+                      ),
+                      if (settings.salawatReminderEnabled) ...[
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: [
+                            for (final entry in [
+                              (2, l10n.notifSalawatEvery2Hours),
+                              (3, l10n.notifSalawatEvery3Hours),
+                              (6, l10n.notifSalawatEvery6Hours),
+                              (0, l10n.notifSalawatFridayOnly),
+                            ])
+                              ChoiceChip(
+                                label: Text(entry.$2),
+                                selected:
+                                    settings.salawatIntervalHours == entry.$1,
+                                onSelected: (_) => cubit.updateSalawatReminder(
+                                  intervalHours: entry.$1,
+                                ),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
+                          title: Text(l10n.notifSalawatSilentMode),
+                          value: settings.salawatSilentMode,
+                          onChanged: (val) =>
+                              cubit.updateSalawatReminder(silentMode: val),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
               // ── DEV-ONLY: Test Adhan notification ──────────────────────
               if (isDevEnvironment) ...[
                 const SizedBox(height: 24),

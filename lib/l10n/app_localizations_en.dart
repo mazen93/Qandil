@@ -1161,4 +1161,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nearbyMosquesOpenLocationSettings => 'Open Location Settings';
+
+  @override
+  String get notifSalawatReminderTitle => 'Salawat on the Prophet ﷺ';
+
+  @override
+  String get notifSalawatReminderSubtitle =>
+      'Gentle daytime reminders (9 AM – 9 PM only, quiet at night).';
+
+  @override
+  String get notifSalawatEvery2Hours => 'Every 2h';
+
+  @override
+  String get notifSalawatEvery3Hours => 'Every 3h';
+
+  @override
+  String get notifSalawatEvery6Hours => 'Every 6h';
+
+  @override
+  String get notifSalawatFridayOnly => 'Fridays only';
+
+  @override
+  String get notifSalawatSilentMode => 'Silent (no sound)';
 }

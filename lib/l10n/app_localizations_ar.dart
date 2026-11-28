@@ -1171,4 +1171,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nearbyMosquesOpenLocationSettings => 'فتح إعدادات الموقع';
+
+  @override
+  String get notifSalawatReminderTitle => 'تذكير الصلاة على النبي ﷺ';
+
+  @override
+  String get notifSalawatReminderSubtitle =>
+      'تذكير لطيف نهاراً فقط (٩ ص – ٩ م) دون إزعاج وقت النوم.';
+
+  @override
+  String get notifSalawatEvery2Hours => 'كل ساعتين';
+
+  @override
+  String get notifSalawatEvery3Hours => 'كل ٣ ساعات';
+
+  @override
+  String get notifSalawatEvery6Hours => 'كل ٦ ساعات';
+
+  @override
+  String get notifSalawatFridayOnly => 'الجمعة فقط';
+
+  @override
+  String get notifSalawatSilentMode => 'صامت (إشعار بدون صوت)';
 }
