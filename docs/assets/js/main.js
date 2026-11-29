@@ -6,6 +6,12 @@ function setLang(lang) {
   document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
   document.getElementById('btn-en').classList.toggle('active', lang === 'en');
   document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+  document.querySelectorAll('img[data-en][data-ar]').forEach(function (img) {
+    const targetSrc = img.getAttribute('data-' + lang);
+    if (targetSrc && img.getAttribute('src') !== targetSrc) {
+      img.setAttribute('src', targetSrc);
+    }
+  });
   localStorage.setItem('qandil-lang', lang);
 }
 
