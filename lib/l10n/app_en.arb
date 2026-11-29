@@ -1512,5 +1512,86 @@
   "notifSalawatSilentMode": "Silent (no sound)",
   "@notifSalawatSilentMode": {
     "description": "Toggle for silent Salawat notifications"
+  },
+  "quranRadioTitle": "Quran Radio",
+  "@quranRadioTitle": {
+    "description": "Title for Quran Radio feature"
+  },
+  "quranRadioSubtitle": "Listen to live Quran broadcasts 24/7",
+  "@quranRadioSubtitle": {
+    "description": "Subtitle for Quran Radio entry card"
+  },
+  "quranRadioLiveBadge": "LIVE",
+  "@quranRadioLiveBadge": {
+    "description": "Live badge label on active radio station"
+  },
+  "quranRadioBuffering": "Connecting to broadcast...",
+  "@quranRadioBuffering": {
+    "description": "Status shown while buffering live radio stream"
+  },
+  "quranRadioTapToPlay": "Tap any station to start listening",
+  "@quranRadioTapToPlay": {
+    "description": "Hint shown when no radio station is active"
+  },
+  "quranRadioSearchHint": "Search stations or reciters...",
+  "@quranRadioSearchHint": {
+    "description": "Search input placeholder on Quran Radio screen"
+  },
+  "quranRadioFilterAll": "All",
+  "@quranRadioFilterAll": {
+    "description": "Filter chip for all radio stations"
+  },
+  "quranRadioFilterFavorites": "Favorites",
+  "@quranRadioFilterFavorites": {
+    "description": "Filter chip for favorite radio stations"
+  },
+  "quranRadioFilterHaramain": "Haramain",
+  "@quranRadioFilterHaramain": {
+    "description": "Filter chip for Makkah and Madinah live radio stations"
+  },
+  "quranRadioFilterGeneral": "General",
+  "@quranRadioFilterGeneral": {
+    "description": "Filter chip for general Quran radio stations"
+  },
+  "quranRadioFilterReciters": "Reciters",
+  "@quranRadioFilterReciters": {
+    "description": "Filter chip for individual reciter radio stations"
+  },
+  "quranRadioSleepTimer": "Sleep Timer",
+  "@quranRadioSleepTimer": {
+    "description": "Sleep timer button label on Quran Radio"
+  },
+  "quranRadioSleepTimerOff": "Off",
+  "@quranRadioSleepTimerOff": {
+    "description": "Option to turn off radio sleep timer"
+  },
+  "quranRadioSleepMinutes": "{minutes} min",
+  "@quranRadioSleepMinutes": {
+    "description": "Sleep timer duration in minutes",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "quranRadioStreamError": "Unable to play this station right now. Please try another station or check your connection.",
+  "@quranRadioStreamError": {
+    "description": "Error message when radio stream fails to connect"
+  },
+  "quranRadioNoResults": "No stations match your search.",
+  "@quranRadioNoResults": {
+    "description": "Empty state when radio filter/search returns no stations"
+  },
+  "quranRadioPlay": "Play",
+  "@quranRadioPlay": {
+    "description": "Play button label on Quran Radio"
+  },
+  "quranRadioPause": "Pause",
+  "@quranRadioPause": {
+    "description": "Pause button label on Quran Radio"
+  },
+  "quranRadioStop": "Stop",
+  "@quranRadioStop": {
+    "description": "Stop button tooltip on Quran Radio"
   }
 }

@@ -2157,6 +2157,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Silent (no sound)'**
   String get notifSalawatSilentMode;
+
+  /// Title for Quran Radio feature
+  ///
+  /// In en, this message translates to:
+  /// **'Quran Radio'**
+  String get quranRadioTitle;
+
+  /// Subtitle for Quran Radio entry card
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to live Quran broadcasts 24/7'**
+  String get quranRadioSubtitle;
+
+  /// Live badge label on active radio station
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE'**
+  String get quranRadioLiveBadge;
+
+  /// Status shown while buffering live radio stream
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to broadcast...'**
+  String get quranRadioBuffering;
+
+  /// Hint shown when no radio station is active
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any station to start listening'**
+  String get quranRadioTapToPlay;
+
+  /// Search input placeholder on Quran Radio screen
+  ///
+  /// In en, this message translates to:
+  /// **'Search stations or reciters...'**
+  String get quranRadioSearchHint;
+
+  /// Filter chip for all radio stations
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get quranRadioFilterAll;
+
+  /// Filter chip for favorite radio stations
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get quranRadioFilterFavorites;
+
+  /// Filter chip for Makkah and Madinah live radio stations
+  ///
+  /// In en, this message translates to:
+  /// **'Haramain'**
+  String get quranRadioFilterHaramain;
+
+  /// Filter chip for general Quran radio stations
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get quranRadioFilterGeneral;
+
+  /// Filter chip for individual reciter radio stations
+  ///
+  /// In en, this message translates to:
+  /// **'Reciters'**
+  String get quranRadioFilterReciters;
+
+  /// Sleep timer button label on Quran Radio
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Timer'**
+  String get quranRadioSleepTimer;
+
+  /// Option to turn off radio sleep timer
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get quranRadioSleepTimerOff;
+
+  /// Sleep timer duration in minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String quranRadioSleepMinutes(int minutes);
+
+  /// Error message when radio stream fails to connect
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to play this station right now. Please try another station or check your connection.'**
+  String get quranRadioStreamError;
+
+  /// Empty state when radio filter/search returns no stations
+  ///
+  /// In en, this message translates to:
+  /// **'No stations match your search.'**
+  String get quranRadioNoResults;
+
+  /// Play button label on Quran Radio
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get quranRadioPlay;
+
+  /// Pause button label on Quran Radio
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get quranRadioPause;
+
+  /// Stop button tooltip on Quran Radio
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get quranRadioStop;
 }
 
 class _AppLocalizationsDelegate

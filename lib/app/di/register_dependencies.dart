@@ -3,6 +3,10 @@ import 'package:http/http.dart' as http;
 
 import '../../features/mosque/data/repositories/mosque_repository.dart';
 import '../../features/mosque/presentation/cubit/nearby_mosques_cubit.dart';
+import '../../features/radio/data/repositories/radio_repository_impl.dart';
+import '../../features/radio/data/services/radio_player_service.dart';
+import '../../features/radio/domain/repositories/radio_repository.dart';
+import '../../features/radio/presentation/cubit/radio_cubit.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/database/app_database.dart';
@@ -373,6 +377,30 @@ Future<void> registerDependencies({
         //     getIt.isRegistered<AppSettings>() ? getIt<AppSettings>() : null,
         initialSettings:
             getIt.isRegistered<AppSettings>() ? getIt<AppSettings>() : null,
+      ),
+    );
+  }
+
+  // Quran Radio Feature: Repository, Shared-Player Gateway & Persistent Cubit
+  if (!getIt.isRegistered<RadioRepository>()) {
+    getIt.registerLazySingleton<RadioRepository>(
+      () => RadioRepositoryImpl(httpClient: getIt<http.Client>()),
+    );
+  }
+
+  if (!getIt.isRegistered<RadioPlayerGateway>()) {
+    getIt.registerLazySingleton<RadioPlayerGateway>(
+      () => RadioPlayerService(
+        adhanPlayer: getIt<AdhanPlayerService>(),
+      ),
+    );
+  }
+
+  if (!getIt.isRegistered<RadioCubit>()) {
+    getIt.registerLazySingleton<RadioCubit>(
+      () => RadioCubit(
+        repository: getIt<RadioRepository>(),
+        playerGateway: getIt<RadioPlayerGateway>(),
       ),
     );
   }

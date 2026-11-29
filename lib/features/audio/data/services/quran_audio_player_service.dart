@@ -60,7 +60,8 @@ class QuranAudioPlayerService implements AudioPlayerGateway {
 
   Future<void> _initStreamsAndAudioSession() async {
     _playerStateSub = _player.playerStateStream.listen((state) {
-      if (_adhanPlayer?.isAdhanActive ?? false) {
+      if ((_adhanPlayer?.isAdhanActive ?? false) ||
+          (_adhanPlayer?.isRadioActive ?? false)) {
         _playingController.add(false);
         return;
       }
@@ -105,6 +106,7 @@ class QuranAudioPlayerService implements AudioPlayerGateway {
 
   @override
   Future<void> playTrack(AudioQueueTrack track, {required double speed}) async {
+    _adhanPlayer?.isRadioActive = false;
     final mediaItem = MediaItem(
       id: track.id,
       album: track.surahName,

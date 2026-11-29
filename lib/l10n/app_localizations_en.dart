@@ -1183,4 +1183,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifSalawatSilentMode => 'Silent (no sound)';
+
+  @override
+  String get quranRadioTitle => 'Quran Radio';
+
+  @override
+  String get quranRadioSubtitle => 'Listen to live Quran broadcasts 24/7';
+
+  @override
+  String get quranRadioLiveBadge => 'LIVE';
+
+  @override
+  String get quranRadioBuffering => 'Connecting to broadcast...';
+
+  @override
+  String get quranRadioTapToPlay => 'Tap any station to start listening';
+
+  @override
+  String get quranRadioSearchHint => 'Search stations or reciters...';
+
+  @override
+  String get quranRadioFilterAll => 'All';
+
+  @override
+  String get quranRadioFilterFavorites => 'Favorites';
+
+  @override
+  String get quranRadioFilterHaramain => 'Haramain';
+
+  @override
+  String get quranRadioFilterGeneral => 'General';
+
+  @override
+  String get quranRadioFilterReciters => 'Reciters';
+
+  @override
+  String get quranRadioSleepTimer => 'Sleep Timer';
+
+  @override
+  String get quranRadioSleepTimerOff => 'Off';
+
+  @override
+  String quranRadioSleepMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get quranRadioStreamError =>
+      'Unable to play this station right now. Please try another station or check your connection.';
+
+  @override
+  String get quranRadioNoResults => 'No stations match your search.';
+
+  @override
+  String get quranRadioPlay => 'Play';
+
+  @override
+  String get quranRadioPause => 'Pause';
+
+  @override
+  String get quranRadioStop => 'Stop';
 }

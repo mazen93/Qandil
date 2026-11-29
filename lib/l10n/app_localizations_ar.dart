@@ -1193,4 +1193,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifSalawatSilentMode => 'صامت (إشعار بدون صوت)';
+
+  @override
+  String get quranRadioTitle => 'إذاعة القرآن الكريم';
+
+  @override
+  String get quranRadioSubtitle =>
+      'استمع لبث القرآن الكريم المباشر على مدار الساعة';
+
+  @override
+  String get quranRadioLiveBadge => 'مباشر';
+
+  @override
+  String get quranRadioBuffering => 'جارٍ الاتصال بالبث...';
+
+  @override
+  String get quranRadioTapToPlay => 'اضغط على أي محطة لبدء الاستماع';
+
+  @override
+  String get quranRadioSearchHint => 'ابحث عن محطة أو قارئ...';
+
+  @override
+  String get quranRadioFilterAll => 'الكل';
+
+  @override
+  String get quranRadioFilterFavorites => 'المفضلة';
+
+  @override
+  String get quranRadioFilterHaramain => 'الحرمان';
+
+  @override
+  String get quranRadioFilterGeneral => 'عامة';
+
+  @override
+  String get quranRadioFilterReciters => 'القراء';
+
+  @override
+  String get quranRadioSleepTimer => 'مؤقت النوم';
+
+  @override
+  String get quranRadioSleepTimerOff => 'إيقاف';
+
+  @override
+  String quranRadioSleepMinutes(int minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String get quranRadioStreamError =>
+      'تعذّر تشغيل هذه المحطة حالياً. يُرجى تجربة محطة أخرى أو التحقّق من الاتصال بالإنترنت.';
+
+  @override
+  String get quranRadioNoResults => 'لا توجد محطات مطابقة لبحثك.';
+
+  @override
+  String get quranRadioPlay => 'تشغيل';
+
+  @override
+  String get quranRadioPause => 'إيقاف مؤقت';
+
+  @override
+  String get quranRadioStop => 'إيقاف';
 }

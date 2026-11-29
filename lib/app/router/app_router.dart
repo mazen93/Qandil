@@ -6,6 +6,7 @@ import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/prayer/presentation/pages/prayer_page.dart';
 import '../../features/quran/presentation/pages/quran_reader_page.dart';
+import '../../features/radio/presentation/pages/radio_page.dart';
 import '../../features/settings/presentation/pages/credits_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 import 'app_error_page.dart';
@@ -34,6 +35,13 @@ abstract final class AppRouter {
                   path: AppRoutes.homePath,
                   name: AppRoutes.homeName,
                   builder: (context, state) => const HomePage(),
+                  routes: <RouteBase>[
+                    GoRoute(
+                      path: AppRoutes.radioSubPath,
+                      name: AppRoutes.radioName,
+                      builder: (context, state) => const RadioPage(),
+                    ),
+                  ],
                 ),
               ],
             ),

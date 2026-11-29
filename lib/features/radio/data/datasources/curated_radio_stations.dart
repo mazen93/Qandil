@@ -1,0 +1,118 @@
+import '../../domain/entities/radio_station.dart';
+
+/// Curated, HTTPS-only Quran radio stations used as an instant fallback
+/// and pinned at the top of the station list so core stations are always available.
+const List<RadioStation> kCuratedRadioStations = [
+  RadioStation(
+    id: 'curated_cairo',
+    nameAr: 'إذاعة القرآن الكريم - القاهرة',
+    nameEn: 'Quran Radio - Cairo',
+    streamUrl: 'https://stream.radiojar.com/8s5u5tpdtwzuv',
+    category: RadioCategory.general,
+  ),
+  RadioStation(
+    id: 'curated_saudi',
+    nameAr: 'إذاعة القرآن الكريم - السعودية',
+    nameEn: 'Holy Quran Radio - Saudi Arabia',
+    streamUrl: 'https://stream.radiojar.com/0tpy1h0kxtzuv',
+    category: RadioCategory.haramain,
+  ),
+  RadioStation(
+    id: 'curated_mix',
+    nameAr: 'الإذاعة العامة - تلاوات متنوعة',
+    nameEn: 'Main Quran Radio - Various Reciters',
+    streamUrl: 'https://backup.qurango.net/radio/mix',
+    category: RadioCategory.general,
+  ),
+  RadioStation(
+    id: 'curated_tarateel',
+    nameAr: 'إذاعة تراتيل قصيرة متميزة',
+    nameEn: 'Selected Short Recitations',
+    streamUrl: 'https://backup.qurango.net/radio/tarateel',
+    category: RadioCategory.general,
+  ),
+  RadioStation(
+    id: 'curated_tafsir',
+    nameAr: 'إذاعة المختصر في تفسير القرآن الكريم',
+    nameEn: 'Al-Mukhtasar Tafsir Radio',
+    streamUrl: 'https://backup.qurango.net/radio/mukhtasartafsir',
+    category: RadioCategory.general,
+  ),
+  RadioStation(
+    id: 'curated_ruqyah',
+    nameAr: 'إذاعة الرقية الشرعية',
+    nameEn: 'Ruqyah Shariah Radio',
+    streamUrl: 'https://backup.qurango.net/radio/roqiah',
+    category: RadioCategory.general,
+  ),
+  RadioStation(
+    id: 'curated_abdulbasit',
+    nameAr: 'عبدالباسط عبدالصمد - مجود',
+    nameEn: 'Abdulbasit Abdulsamad (Mujawwad)',
+    streamUrl: 'https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad',
+    category: RadioCategory.reciters,
+  ),
+  RadioStation(
+    id: 'curated_husary',
+    nameAr: 'محمود خليل الحصري',
+    nameEn: 'Mahmoud Khalil Al-Husary',
+    streamUrl: 'https://backup.qurango.net/radio/mahmoud_khalil_alhussary',
+    category: RadioCategory.reciters,
+  ),
+  RadioStation(
+    id: 'curated_minshawi',
+    nameAr: 'محمد صديق المنشاوي',
+    nameEn: 'Muhammad Siddiq Al-Minshawi',
+    streamUrl: 'https://backup.qurango.net/radio/mohammed_siddiq_alminshawi',
+    category: RadioCategory.reciters,
+  ),
+  RadioStation(
+    id: 'curated_alafasy',
+    nameAr: 'مشاري راشد العفاسي',
+    nameEn: 'Mishary Rashid Alafasy',
+    streamUrl: 'https://backup.qurango.net/radio/mishary_alafasi',
+    category: RadioCategory.reciters,
+  ),
+  RadioStation(
+    id: 'curated_muaiqly',
+    nameAr: 'ماهر المعيقلي',
+    nameEn: 'Maher Al-Muaiqly',
+    streamUrl: 'https://backup.qurango.net/radio/maher',
+    category: RadioCategory.reciters,
+  ),
+  RadioStation(
+    id: 'curated_dosari',
+    nameAr: 'ياسر الدوسري',
+    nameEn: 'Yasser Al-Dosari',
+    streamUrl: 'https://backup.qurango.net/radio/yasser_aldosari',
+    category: RadioCategory.reciters,
+  ),
+  RadioStation(
+    id: 'curated_qatami',
+    nameAr: 'ناصر القطامي',
+    nameEn: 'Nasser Al-Qatami',
+    streamUrl: 'https://backup.qurango.net/radio/nasser_alqatami',
+    category: RadioCategory.reciters,
+  ),
+  RadioStation(
+    id: 'curated_ajmy',
+    nameAr: 'أحمد العجمي',
+    nameEn: 'Ahmad Al-Ajmy',
+    streamUrl: 'https://backup.qurango.net/radio/ahmad_alajmy',
+    category: RadioCategory.reciters,
+  ),
+  RadioStation(
+    id: 'curated_shuraim',
+    nameAr: 'سعود الشريم',
+    nameEn: 'Saud Al-Shuraim',
+    streamUrl: 'https://backup.qurango.net/radio/saud_alshuraim',
+    category: RadioCategory.reciters,
+  ),
+  RadioStation(
+    id: 'curated_sudais',
+    nameAr: 'عبدالرحمن السديس',
+    nameEn: 'Abdulrahman Al-Sudais',
+    streamUrl: 'https://backup.qurango.net/radio/abdulrahman_alsudaes',
+    category: RadioCategory.reciters,
+  ),
+];

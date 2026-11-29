@@ -10,20 +10,42 @@ import 'package:just_audio_background/just_audio_background.dart';
 /// Shares a single [AudioPlayer] instance with [QuranAudioPlayerService] because
 /// `just_audio_background` strictly enforces a single [AudioPlayer] instance
 /// across the entire application.
+///
+/// ## iOS Background Audio Fix
+/// On iOS, when a local notification fires its own system sound (adhan.caf),
+/// that sound briefly interrupts the AVAudioSession. If `playFullAdhan()` is
+/// called at the same moment (from the notification tap handler), the session
+/// interruption can kill the in-app `just_audio` playback after a few seconds.
+///
+/// The fix is a three-layer defence:
+/// 1. Wait 1.5 s before starting playback (lets the notification sound finish).
+/// 2. Re-activate the AVAudioSession explicitly before each play attempt.
+/// 3. A periodic keep-alive heartbeat (every 500 ms) that calls `player.play()`
+///    if the iOS audio session is briefly suspended while backgrounded.
 class AdhanPlayerService {
   AdhanPlayerService({AudioPlayer? player}) : _injectedPlayer = player;
 
   static const String assetPath = 'assets/audio/adhan.mp3';
 
+  /// How long to wait before starting playback when called from a notification
+  /// tap, so the iOS system notification sound (adhan.caf, ≤30 s) has time to
+  /// hand back the AVAudioSession before `just_audio` claims it.
+  static const Duration _notificationSoundClearance = Duration(milliseconds: 1500);
+
   final AudioPlayer? _injectedPlayer;
   AudioPlayer? _player;
   Timer? _scheduledTimer;
   Timer? _keepAliveTimer;
+  Completer<void>? _clearanceCompleter;
   StreamSubscription<PlayerState>? _stateSub;
+  StreamSubscription<AudioInterruptionEvent>? _interruptionSub;
   final StreamController<bool> _playingController =
       StreamController<bool>.broadcast();
   bool _isPlaying = false;
   bool _isAdhanActive = false;
+
+  /// Whether live Quran radio currently owns the shared [AudioPlayer].
+  bool isRadioActive = false;
 
   Stream<bool> get isPlayingStream => _playingController.stream;
   bool get isPlaying => _isPlaying;
@@ -38,6 +60,11 @@ class AdhanPlayerService {
     _scheduledTimer = null;
     _keepAliveTimer?.cancel();
     _keepAliveTimer = null;
+    final pending = _clearanceCompleter;
+    _clearanceCompleter = null;
+    if (pending != null && !pending.isCompleted) {
+      pending.complete();
+    }
   }
 
   AudioPlayer _ensurePlayer() {
@@ -71,12 +98,68 @@ class AdhanPlayerService {
     return created;
   }
 
+  /// Subscribes to [AudioSession] interruption events so that when iOS briefly
+  /// suspends the AVAudioSession (e.g. phone call, Siri, notification sound),
+  /// we immediately resume the Adhan once the interruption ends.
+  Future<void> _listenForInterruptions(AudioPlayer player) async {
+    await _interruptionSub?.cancel();
+    _interruptionSub = null;
+    try {
+      final session = await AudioSession.instance;
+      _interruptionSub = session.interruptionEventStream.listen((event) {
+        if (!_isAdhanActive) return;
+        if (event.begin) {
+          // Interruption started — just_audio will pause itself; keep flags set.
+        } else {
+          // Interruption ended — re-activate session and resume playback.
+          if (event.type == AudioInterruptionType.pause ||
+              event.type == AudioInterruptionType.duck) {
+            // Re-activate the audio session and resume.
+            session.setActive(true).then((_) {
+              if (_isAdhanActive && !player.playing) {
+                unawaited(player.play());
+              }
+            }).ignore();
+          }
+        }
+      });
+    } catch (_) {}
+  }
+
+  /// Starts the keep-alive heartbeat for [playFullAdhan].
+  /// Every 500 ms it checks whether the player has paused unexpectedly
+  /// (iOS background session suspension) and calls `play()` if so.
+  void _startKeepAlive(AudioPlayer player) {
+    _keepAliveTimer?.cancel();
+    _keepAliveTimer = Timer.periodic(const Duration(milliseconds: 500), (_) {
+      if (!_isAdhanActive) {
+        _keepAliveTimer?.cancel();
+        _keepAliveTimer = null;
+        return;
+      }
+      if (!player.playing &&
+          player.processingState != ProcessingState.completed &&
+          player.processingState != ProcessingState.idle) {
+        unawaited(player.play());
+      }
+    });
+  }
+
   /// Plays the full Adhan audio from `assets/audio/adhan.mp3`.
-  Future<void> playFullAdhan({String title = 'Qandil — Adhan'}) async {
+  ///
+  /// A short clearance delay ([_notificationSoundClearance]) is applied so the
+  /// iOS notification system sound (adhan.caf) has time to release the
+  /// AVAudioSession before `just_audio` claims it.
+  Future<void> playFullAdhan({
+    String title = 'Qandil — Adhan',
+    bool fromNotification = false,
+  }) async {
     _cancelTimers();
+    isRadioActive = false;
     _isAdhanActive = true;
     final player = _ensurePlayer();
 
+    // Configure and activate the audio session up front.
     try {
       final session = await AudioSession.instance;
       await session.configure(const AudioSessionConfiguration.music());
@@ -85,17 +168,53 @@ class AdhanPlayerService {
       // Safe fallback in test harnesses without native audio session channel.
     }
 
+    // Load the asset while we wait for the notification sound to clear.
     try {
       await player.stop();
       await player.setLoopMode(LoopMode.off);
       await player.setSpeed(1.0);
       await player.setVolume(1.0);
       await _loadAdhanSource(player, title: title);
+    } catch (_) {
+      // Safe fallback if asset or audio hardware is unavailable.
+      return;
+    }
+
+    // When triggered from a notification tap, the iOS system notification sound
+    // (adhan.caf) may still be playing. Wait for it to release the session.
+    if (fromNotification) {
+      final completer = Completer<void>();
+      _clearanceCompleter = completer;
+      _scheduledTimer = Timer(_notificationSoundClearance, () {
+        _scheduledTimer = null;
+        if (_clearanceCompleter == completer) {
+          _clearanceCompleter = null;
+        }
+        if (!completer.isCompleted) {
+          completer.complete();
+        }
+      });
+      await completer.future;
+      if (!_isAdhanActive) return; // Was cancelled during the wait.
+    }
+
+    // Re-activate session just before playback (the notification sound may have
+    // deactivated it during the clearance delay).
+    try {
+      final session = await AudioSession.instance;
+      await session.setActive(true);
+    } catch (_) {}
+
+    try {
       // Note: Do NOT await player.play() in just_audio because play()'s Future
       // only completes when the entire 2m13s track finishes or pauses.
       unawaited(player.play());
+
+      // Start keep-alive heartbeat and interruption listener.
+      _startKeepAlive(player);
+      await _listenForInterruptions(player);
     } catch (_) {
-      // Safe fallback if asset or audio hardware is unavailable.
+      // Safe fallback if audio hardware is unavailable.
     }
   }
 
@@ -112,6 +231,7 @@ class AdhanPlayerService {
     }
 
     _cancelTimers();
+    isRadioActive = false;
     _isAdhanActive = true;
     final player = _ensurePlayer();
 
@@ -150,6 +270,9 @@ class AdhanPlayerService {
             _isPlaying = true;
             _playingController.add(true);
           }
+          // Start keep-alive + interruption listener for the actual playback phase.
+          _startKeepAlive(player);
+          await _listenForInterruptions(player);
         } catch (_) {}
       });
 
@@ -233,6 +356,7 @@ class AdhanPlayerService {
     _cancelTimers();
     _isAdhanActive = false;
     await _stateSub?.cancel();
+    await _interruptionSub?.cancel();
     await _playingController.close();
     await _player?.dispose();
   }

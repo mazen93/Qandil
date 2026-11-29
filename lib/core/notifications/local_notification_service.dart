@@ -304,7 +304,7 @@ class LocalNotificationService {
   void _handleNotificationTapped(String? payload) {
     if (payload == null) return;
     if (payload == 'test_adhan' || payload.startsWith('prayer:')) {
-      _adhanPlayer?.playFullAdhan();
+      _adhanPlayer?.playFullAdhan(fromNotification: true);
     }
   }
 
@@ -383,7 +383,7 @@ class LocalNotificationService {
     );
     if (delay <= Duration.zero) {
       await _gateway.showItemNow(item);
-      await _adhanPlayer?.playFullAdhan(title: title);
+      await _adhanPlayer?.playFullAdhan(title: title, fromNotification: true);
     } else {
       await _gateway.scheduleItem(item);
       await _adhanPlayer?.scheduleFullAdhan(delay: delay, title: title);

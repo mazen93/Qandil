@@ -18,7 +18,7 @@ void main() {
     test(
         'opens, runs onCreate migration, and seeds default settings & reading_progress',
         () async {
-      expect(db.schemaVersion, 11);
+      expect(db.schemaVersion, 12);
 
       final settingsRow = await db.getOrCreateSettings();
       expect(settingsRow.id, 1);

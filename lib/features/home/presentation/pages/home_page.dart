@@ -536,6 +536,42 @@ class _HomePageState extends State<HomePage> {
                           ),
                         ),
                       ),
+                      const SizedBox(height: 12),
+
+                      // 5. Quran Radio Card
+                      Card(
+                        child: ListTile(
+                          contentPadding: const EdgeInsetsDirectional.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
+                          leading: Container(
+                            width: 42,
+                            height: 42,
+                            decoration: BoxDecoration(
+                              color: AppColors.lantern.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Icon(
+                              Icons.radio_rounded,
+                              color: AppColors.lantern,
+                              size: 22,
+                            ),
+                          ),
+                          title: Text(
+                            l10n.quranRadioTitle,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          subtitle: Text(
+                            l10n.quranRadioSubtitle,
+                            style: theme.textTheme.bodySmall,
+                          ),
+                          trailing: const Icon(Icons.chevron_right_rounded),
+                          onTap: () => context.goNamed(AppRoutes.radioName),
+                        ),
+                      ),
                     ],
                   ),
                 );

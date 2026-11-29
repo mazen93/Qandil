@@ -6,6 +6,9 @@ abstract final class AppRoutes {
   static const String homePath = '/home';
   static const String homeName = 'home';
 
+  static const String radioSubPath = 'radio';
+  static const String radioName = 'radio';
+
   static const String quranPath = '/quran';
   static const String quranName = 'quran';
 
