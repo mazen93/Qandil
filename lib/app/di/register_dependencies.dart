@@ -8,12 +8,14 @@ import '../../features/radio/data/services/radio_player_service.dart';
 import '../../features/radio/domain/repositories/radio_repository.dart';
 import '../../features/radio/presentation/cubit/radio_cubit.dart';
 
+import '../../core/analytics/analytics_service.dart';
 import '../../core/config/app_config.dart';
 import '../../core/database/app_database.dart';
 import '../../core/network/quran_api_client.dart';
 import '../../core/network/quran_auth_token_provider.dart';
 import '../../core/notifications/adhan_player_service.dart';
 import '../../core/notifications/local_notification_service.dart';
+import '../../core/remote_config/app_update_service.dart';
 import '../../core/result/result.dart';
 import '../../features/adhkar/data/repositories/adhkar_repository_impl.dart';
 import '../../features/adhkar/domain/repositories/adhkar_repository.dart';
@@ -76,6 +78,8 @@ Future<void> registerDependencies({
   LocalNotificationGateway? notificationGateway,
   DndPlatformGateway? dndPlatformGateway,
   HomeWidgetSyncGateway? homeWidgetSyncGateway,
+  AnalyticsService? analyticsService,
+  AppUpdateService? appUpdateService,
 }) async {
   // Core configuration
   final effectiveConfig = config ?? AppConfig.fromEnvironment();
@@ -83,6 +87,28 @@ Future<void> registerDependencies({
     await getIt.unregister<AppConfig>();
   }
   getIt.registerSingleton<AppConfig>(effectiveConfig);
+
+  // Unified Analytics (Firebase Analytics + PostHog)
+  if (analyticsService != null) {
+    if (getIt.isRegistered<AnalyticsService>()) {
+      await getIt.unregister<AnalyticsService>();
+    }
+    getIt.registerSingleton<AnalyticsService>(analyticsService);
+  } else if (!getIt.isRegistered<AnalyticsService>()) {
+    getIt.registerLazySingleton<AnalyticsService>(
+      () => AppAnalyticsService(config: getIt<AppConfig>()),
+    );
+  }
+
+  // Firebase Remote Config Update Checker
+  if (appUpdateService != null) {
+    if (getIt.isRegistered<AppUpdateService>()) {
+      await getIt.unregister<AppUpdateService>();
+    }
+    getIt.registerSingleton<AppUpdateService>(appUpdateService);
+  } else if (!getIt.isRegistered<AppUpdateService>()) {
+    getIt.registerLazySingleton<AppUpdateService>(AppUpdateService.new);
+  }
 
   // HTTP client
   if (httpClient != null) {

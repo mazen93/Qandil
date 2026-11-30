@@ -1243,4 +1243,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranRadioStop => 'Stop';
+
+  @override
+  String get updateRequiredTitle => 'Update Required';
+
+  @override
+  String get updateAvailableTitle => 'Update Available';
+
+  @override
+  String get updateRequiredDefaultMessage =>
+      'A new version of Qandil is required to continue. Please update from the store to get the latest improvements and fixes.';
+
+  @override
+  String get updateAvailableDefaultMessage =>
+      'A new version of Qandil is available on the store with improvements and new features.';
+
+  @override
+  String get updateNowButton => 'Update Now';
+
+  @override
+  String get updateLaterButton => 'Later';
 }

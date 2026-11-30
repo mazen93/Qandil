@@ -1254,4 +1254,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quranRadioStop => 'إيقاف';
+
+  @override
+  String get updateRequiredTitle => 'تحديث مطلوب';
+
+  @override
+  String get updateAvailableTitle => 'تحديث جديد متاح';
+
+  @override
+  String get updateRequiredDefaultMessage =>
+      'يتطلب الاستمرار في استخدام تطبيق قنديل تحميل الإصدار الجديد من المتجر للحصول على أحدث التحسينات والإصلاحات.';
+
+  @override
+  String get updateAvailableDefaultMessage =>
+      'يتوفر إصدار جديد من تطبيق قنديل على المتجر يتضمن تحسينات ومزايا جديدة.';
+
+  @override
+  String get updateNowButton => 'تحديث الآن';
+
+  @override
+  String get updateLaterButton => 'لاحقاً';
 }

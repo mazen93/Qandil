@@ -1,5 +1,7 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/analytics/analytics_service.dart';
 import '../../features/adhkar/presentation/pages/adhkar_reader_page.dart';
 import '../../features/adhkar/presentation/pages/dhikr_hub_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
@@ -9,15 +11,27 @@ import '../../features/quran/presentation/pages/quran_reader_page.dart';
 import '../../features/radio/presentation/pages/radio_page.dart';
 import '../../features/settings/presentation/pages/credits_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
+import '../di/register_dependencies.dart';
 import 'app_error_page.dart';
 import 'app_routes.dart';
 import 'app_shell_scaffold.dart';
 
 /// Centralized declarative router configuration using GoRouter with 5 bottom bar branches.
 abstract final class AppRouter {
-  static GoRouter createRouter({String initialLocation = AppRoutes.homePath}) {
+  static final GlobalKey<NavigatorState> rootNavigatorKey =
+      GlobalKey<NavigatorState>();
+
+  static GoRouter? _router;
+
+  static GoRouter createRouter({
+    String initialLocation = AppRoutes.homePath,
+    GlobalKey<NavigatorState>? navigatorKey,
+    List<NavigatorObserver> observers = const [],
+  }) {
     return GoRouter(
+      navigatorKey: navigatorKey,
       initialLocation: initialLocation,
+      observers: observers,
       routes: <RouteBase>[
         GoRoute(
           path: AppRoutes.onboardingPath,
@@ -118,5 +132,10 @@ abstract final class AppRouter {
     );
   }
 
-  static final GoRouter router = createRouter();
+  static GoRouter get router => _router ??= createRouter(
+        navigatorKey: rootNavigatorKey,
+        observers: getIt.isRegistered<AnalyticsService>()
+            ? getIt<AnalyticsService>().navigatorObservers
+            : const [],
+      );
 }

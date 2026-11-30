@@ -361,5 +361,11 @@
   "quranRadioNoResults": "لا توجد محطات مطابقة لبحثك.",
   "quranRadioPlay": "تشغيل",
   "quranRadioPause": "إيقاف مؤقت",
-  "quranRadioStop": "إيقاف"
+  "quranRadioStop": "إيقاف",
+  "updateRequiredTitle": "تحديث مطلوب",
+  "updateAvailableTitle": "تحديث جديد متاح",
+  "updateRequiredDefaultMessage": "يتطلب الاستمرار في استخدام تطبيق قنديل تحميل الإصدار الجديد من المتجر للحصول على أحدث التحسينات والإصلاحات.",
+  "updateAvailableDefaultMessage": "يتوفر إصدار جديد من تطبيق قنديل على المتجر يتضمن تحسينات ومزايا جديدة.",
+  "updateNowButton": "تحديث الآن",
+  "updateLaterButton": "لاحقاً"
 }

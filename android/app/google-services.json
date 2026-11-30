@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "859298713427",
+    "project_id": "qandil-1f1b4",
+    "storage_bucket": "qandil-1f1b4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:859298713427:android:8b6c264e3916d490f75ba6",
+        "android_client_info": {
+          "package_name": "com.mmazin.qandil"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVdH-Qdw7jdMK9fU2c0aZ5ivUC62hLVt8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

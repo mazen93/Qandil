@@ -2271,6 +2271,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop'**
   String get quranRadioStop;
+
+  /// Dialog title when a mandatory app update is required
+  ///
+  /// In en, this message translates to:
+  /// **'Update Required'**
+  String get updateRequiredTitle;
+
+  /// Dialog title when an optional app update is available
+  ///
+  /// In en, this message translates to:
+  /// **'Update Available'**
+  String get updateAvailableTitle;
+
+  /// Default message for forced app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of Qandil is required to continue. Please update from the store to get the latest improvements and fixes.'**
+  String get updateRequiredDefaultMessage;
+
+  /// Default message for optional app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of Qandil is available on the store with improvements and new features.'**
+  String get updateAvailableDefaultMessage;
+
+  /// Primary action button to open the app store
+  ///
+  /// In en, this message translates to:
+  /// **'Update Now'**
+  String get updateNowButton;
+
+  /// Secondary button to dismiss an optional update
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLaterButton;
 }
 
 class _AppLocalizationsDelegate

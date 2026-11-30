@@ -1593,5 +1593,29 @@
   "quranRadioStop": "Stop",
   "@quranRadioStop": {
     "description": "Stop button tooltip on Quran Radio"
+  },
+  "updateRequiredTitle": "Update Required",
+  "@updateRequiredTitle": {
+    "description": "Dialog title when a mandatory app update is required"
+  },
+  "updateAvailableTitle": "Update Available",
+  "@updateAvailableTitle": {
+    "description": "Dialog title when an optional app update is available"
+  },
+  "updateRequiredDefaultMessage": "A new version of Qandil is required to continue. Please update from the store to get the latest improvements and fixes.",
+  "@updateRequiredDefaultMessage": {
+    "description": "Default message for forced app update dialog"
+  },
+  "updateAvailableDefaultMessage": "A new version of Qandil is available on the store with improvements and new features.",
+  "@updateAvailableDefaultMessage": {
+    "description": "Default message for optional app update dialog"
+  },
+  "updateNowButton": "Update Now",
+  "@updateNowButton": {
+    "description": "Primary action button to open the app store"
+  },
+  "updateLaterButton": "Later",
+  "@updateLaterButton": {
+    "description": "Secondary button to dismiss an optional update"
   }
 }

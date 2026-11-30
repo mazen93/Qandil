@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/analytics/analytics_service.dart';
+import '../core/remote_config/app_update_service.dart';
+import '../core/remote_config/force_update_dialog.dart';
 import '../features/settings/presentation/cubit/settings_cubit.dart';
 import '../features/settings/presentation/cubit/settings_state.dart';
 import '../l10n/app_localizations.dart';
@@ -25,12 +30,17 @@ class QandilApp extends StatefulWidget {
 
 class _QandilAppState extends State<QandilApp> with WidgetsBindingObserver {
   late final SettingsCubit _settingsCubit;
+  bool _isUpdateDialogVisible = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _settingsCubit = getIt<SettingsCubit>()..loadSettings();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_checkRemoteConfigUpdate());
+      unawaited(_syncUserAnalyticsProperties());
+    });
   }
 
   @override
@@ -45,6 +55,42 @@ class _QandilAppState extends State<QandilApp> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       // Reschedule 7-day rolling window on app resume (handles timezone or day boundary changes)
       _settingsCubit.rescheduleNotifications();
+      unawaited(_checkRemoteConfigUpdate());
+    }
+  }
+
+  Future<void> _syncUserAnalyticsProperties() async {
+    if (!getIt.isRegistered<AnalyticsService>()) return;
+    final analytics = getIt<AnalyticsService>();
+    final settings = _settingsCubit.state.settings;
+    await analytics.setUserProperty('language', settings.languageCode);
+    await analytics.setUserProperty('theme_mode', settings.themeMode.name);
+  }
+
+  Future<void> _checkRemoteConfigUpdate() async {
+    if (_isUpdateDialogVisible) return;
+    if (!getIt.isRegistered<AppUpdateService>()) return;
+    final updateService = getIt<AppUpdateService>();
+    final status = await updateService.checkForUpdate();
+    if (!status.needsPrompt || !mounted) return;
+
+    final navContext =
+        (widget.routerConfig ?? AppRouter.router).routerDelegate.navigatorKey.currentContext;
+    if (navContext == null || !navContext.mounted) return;
+
+    final analytics = getIt.isRegistered<AnalyticsService>()
+        ? getIt<AnalyticsService>()
+        : const NoopAnalyticsService();
+
+    _isUpdateDialogVisible = true;
+    try {
+      await ForceUpdateDialog.showIfNeeded(
+        navContext,
+        status: status,
+        analytics: analytics,
+      );
+    } finally {
+      _isUpdateDialogVisible = false;
     }
   }
 

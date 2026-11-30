@@ -8,6 +8,8 @@ class AppConfig {
     required this.apiBaseUrl,
     required this.enableLogging,
     this.tokenProxyUrl = 'http://127.0.0.1:8787/api/v1/token',
+    this.posthogApiKey = '',
+    this.posthogHost = 'https://us.i.posthog.com',
   });
 
   /// Factory that reads compile-time environment variables and strictly validates them.
@@ -18,6 +20,8 @@ class AppConfig {
       'API_BASE_URL': String.fromEnvironment('API_BASE_URL'),
       'TOKEN_PROXY_URL': String.fromEnvironment('TOKEN_PROXY_URL'),
       'ENABLE_LOGGING': bool.fromEnvironment('ENABLE_LOGGING'),
+      'POSTHOG_API_KEY': String.fromEnvironment('POSTHOG_API_KEY'),
+      'POSTHOG_HOST': String.fromEnvironment('POSTHOG_HOST'),
     });
   }
 
@@ -28,6 +32,8 @@ class AppConfig {
     final rawEnvironment = (map['ENVIRONMENT'] as String?)?.trim() ?? '';
     final rawApiBaseUrl = (map['API_BASE_URL'] as String?)?.trim() ?? '';
     final rawTokenProxyUrl = (map['TOKEN_PROXY_URL'] as String?)?.trim() ?? '';
+    final rawPosthogApiKey = (map['POSTHOG_API_KEY'] as String?)?.trim() ?? '';
+    final rawPosthogHost = (map['POSTHOG_HOST'] as String?)?.trim() ?? '';
     final enableLogging = map['ENABLE_LOGGING'] == true;
 
     if (rawAppName.isEmpty) {
@@ -77,6 +83,10 @@ class AppConfig {
       );
     }
 
+    final effectivePosthogHost = rawPosthogHost.isEmpty
+        ? 'https://us.i.posthog.com'
+        : rawPosthogHost;
+
     final environment = Environment.fromString(rawEnvironment);
 
     return AppConfig(
@@ -85,6 +95,8 @@ class AppConfig {
       apiBaseUrl: rawApiBaseUrl,
       tokenProxyUrl: effectiveTokenProxyUrl,
       enableLogging: enableLogging,
+      posthogApiKey: rawPosthogApiKey,
+      posthogHost: effectivePosthogHost,
     );
   }
 
@@ -93,6 +105,8 @@ class AppConfig {
   final String apiBaseUrl;
   final String tokenProxyUrl;
   final bool enableLogging;
+  final String posthogApiKey;
+  final String posthogHost;
 
   @override
   String toString() =>
